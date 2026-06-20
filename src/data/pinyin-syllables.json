@@ -76,7 +76,7 @@
         {
           "full": "ā",
           "num": "a1",
-          "char": "阿",
+          "char": "啊",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -126,7 +126,7 @@
         {
           "full": "āi",
           "num": "ai1",
-          "char": "哀",
+          "char": "哎",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -134,7 +134,7 @@
         {
           "full": "ái",
           "num": "ai2",
-          "char": "癌",
+          "char": "挨",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -200,7 +200,7 @@
         {
           "full": "àn",
           "num": "an4",
-          "char": "岸",
+          "char": "按",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -242,7 +242,7 @@
         {
           "full": "ǎng",
           "num": "ang3",
-          "char": "𦫫",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -276,7 +276,7 @@
         {
           "full": "āo",
           "num": "ao1",
-          "char": "熬",
+          "char": "凹",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -342,7 +342,7 @@
         {
           "full": "bǎ",
           "num": "ba3",
-          "char": "靶",
+          "char": "把",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -358,7 +358,7 @@
         {
           "full": "ba",
           "num": "ba5",
-          "char": "吧",
+          "char": "",
           "freq": "2",
           "valid": true,
           "rare": false
@@ -450,7 +450,7 @@
         {
           "full": "bàn",
           "num": "ban4",
-          "char": "办",
+          "char": "半",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -534,7 +534,7 @@
         {
           "full": "báo",
           "num": "bao2",
-          "char": "雹",
+          "char": "薄",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -600,7 +600,7 @@
         {
           "full": "bèi",
           "num": "bei4",
-          "char": "贝",
+          "char": "背",
           "freq": "25",
           "valid": true,
           "rare": false
@@ -676,7 +676,7 @@
         {
           "full": "bēng",
           "num": "beng1",
-          "char": "崩",
+          "char": "绷",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -700,7 +700,7 @@
         {
           "full": "bèng",
           "num": "beng4",
-          "char": "泵",
+          "char": "蹦",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -742,7 +742,7 @@
         {
           "full": "bǐ",
           "num": "bi3",
-          "char": "匕",
+          "char": "比",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -750,7 +750,7 @@
         {
           "full": "bì",
           "num": "bi4",
-          "char": "币",
+          "char": "避",
           "freq": "68",
           "valid": true,
           "rare": false
@@ -792,7 +792,7 @@
         {
           "full": "biǎn",
           "num": "bian3",
-          "char": "贬",
+          "char": "扁",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -834,7 +834,7 @@
         {
           "full": "biáng",
           "num": "biang2",
-          "char": "𰻝",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -1026,7 +1026,7 @@
         {
           "full": "bīng",
           "num": "bing1",
-          "char": "兵",
+          "char": "冰",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -1042,7 +1042,7 @@
         {
           "full": "bǐng",
           "num": "bing3",
-          "char": "丙",
+          "char": "饼",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -1076,7 +1076,7 @@
         {
           "full": "bō",
           "num": "bo1",
-          "char": "玻",
+          "char": "播",
           "freq": "16",
           "valid": true,
           "rare": false
@@ -1242,7 +1242,7 @@
         {
           "full": "cǎi",
           "num": "cai3",
-          "char": "彩",
+          "char": "踩",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -1326,7 +1326,7 @@
         {
           "full": "cāng",
           "num": "cang1",
-          "char": "仓",
+          "char": "舱",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -1384,7 +1384,7 @@
         {
           "full": "cáo",
           "num": "cao2",
-          "char": "曹",
+          "char": "槽",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -1450,7 +1450,7 @@
         {
           "full": "cè",
           "num": "ce4",
-          "char": "策",
+          "char": "测",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -1500,7 +1500,7 @@
         {
           "full": "cèi",
           "num": "cei4",
-          "char": "𤭢",
+          "char": "",
           "freq": "1",
           "valid": true,
           "rare": true
@@ -1626,7 +1626,7 @@
         {
           "full": "chā",
           "num": "cha1",
-          "char": "插",
+          "char": "叉",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -1634,7 +1634,7 @@
         {
           "full": "chá",
           "num": "cha2",
-          "char": "茬",
+          "char": "茶",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -1650,7 +1650,7 @@
         {
           "full": "chà",
           "num": "cha4",
-          "char": "岔",
+          "char": "差",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -1726,7 +1726,7 @@
         {
           "full": "chān",
           "num": "chan1",
-          "char": "搀",
+          "char": "掺",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -1784,7 +1784,7 @@
         {
           "full": "cháng",
           "num": "chang2",
-          "char": "肠",
+          "char": "常",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -1792,7 +1792,7 @@
         {
           "full": "chǎng",
           "num": "chang3",
-          "char": "敞",
+          "char": "场",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -1800,7 +1800,7 @@
         {
           "full": "chàng",
           "num": "chang4",
-          "char": "畅",
+          "char": "唱",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -1826,7 +1826,7 @@
         {
           "full": "chāo",
           "num": "chao1",
-          "char": "超",
+          "char": "抄",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -1834,7 +1834,7 @@
         {
           "full": "cháo",
           "num": "chao2",
-          "char": "巢",
+          "char": "朝",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -1842,7 +1842,7 @@
         {
           "full": "chǎo",
           "num": "chao3",
-          "char": "炒",
+          "char": "吵",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -1900,7 +1900,7 @@
         {
           "full": "chè",
           "num": "che4",
-          "char": "彻",
+          "char": "撤",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -1934,7 +1934,7 @@
         {
           "full": "chén",
           "num": "chen2",
-          "char": "尘",
+          "char": "沉",
           "freq": "13",
           "valid": true,
           "rare": false
@@ -1950,7 +1950,7 @@
         {
           "full": "chèn",
           "num": "chen4",
-          "char": "衬",
+          "char": "称",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -1976,7 +1976,7 @@
         {
           "full": "chēng",
           "num": "cheng1",
-          "char": "撑",
+          "char": "称",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -2034,7 +2034,7 @@
         {
           "full": "chí",
           "num": "chi2",
-          "char": "池",
+          "char": "迟",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -2042,7 +2042,7 @@
         {
           "full": "chǐ",
           "num": "chi3",
-          "char": "齿",
+          "char": "尺",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -2076,7 +2076,7 @@
         {
           "full": "chōng",
           "num": "chong1",
-          "char": "充",
+          "char": "冲",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -2084,7 +2084,7 @@
         {
           "full": "chóng",
           "num": "chong2",
-          "char": "虫",
+          "char": "重",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -2134,7 +2134,7 @@
         {
           "full": "chóu",
           "num": "chou2",
-          "char": "绸",
+          "char": "愁",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -2176,7 +2176,7 @@
         {
           "full": "chū",
           "num": "chu1",
-          "char": "初",
+          "char": "出",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -2200,7 +2200,7 @@
         {
           "full": "chù",
           "num": "chu4",
-          "char": "触",
+          "char": "处",
           "freq": "16",
           "valid": true,
           "rare": false
@@ -2300,7 +2300,7 @@
         {
           "full": "chuài",
           "num": "chuai4",
-          "char": "揣",
+          "char": "踹",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -2326,7 +2326,7 @@
         {
           "full": "chuān",
           "num": "chuan1",
-          "char": "川",
+          "char": "穿",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -2626,7 +2626,7 @@
         {
           "full": "cōng",
           "num": "cong1",
-          "char": "聪",
+          "char": "葱",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -2642,7 +2642,7 @@
         {
           "full": "cǒng",
           "num": "cong3",
-          "char": "𧝮",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -2676,7 +2676,7 @@
         {
           "full": "cōu",
           "num": "cou1",
-          "char": "𢈾",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -2684,7 +2684,7 @@
         {
           "full": "cóu",
           "num": "cou2",
-          "char": "𧡣",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -2742,7 +2742,7 @@
         {
           "full": "cǔ",
           "num": "cu3",
-          "char": "𤛏",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -2750,7 +2750,7 @@
         {
           "full": "cù",
           "num": "cu4",
-          "char": "促",
+          "char": "醋",
           "freq": "13",
           "valid": true,
           "rare": false
@@ -2826,7 +2826,7 @@
         {
           "full": "cuī",
           "num": "cui1",
-          "char": "崔",
+          "char": "催",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -2950,7 +2950,7 @@
         {
           "full": "cuò",
           "num": "cuo4",
-          "char": "挫",
+          "char": "错",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -2984,7 +2984,7 @@
         {
           "full": "dá",
           "num": "da2",
-          "char": "达",
+          "char": "打",
           "freq": "15",
           "valid": true,
           "rare": false
@@ -3042,7 +3042,7 @@
         {
           "full": "dǎi",
           "num": "dai3",
-          "char": "歹",
+          "char": "逮",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -3050,7 +3050,7 @@
         {
           "full": "dài",
           "num": "dai4",
-          "char": "代",
+          "char": "带",
           "freq": "24",
           "valid": true,
           "rare": false
@@ -3076,7 +3076,7 @@
         {
           "full": "dān",
           "num": "dan1",
-          "char": "丹",
+          "char": "单",
           "freq": "13",
           "valid": true,
           "rare": false
@@ -3100,7 +3100,7 @@
         {
           "full": "dàn",
           "num": "dan4",
-          "char": "旦",
+          "char": "但",
           "freq": "23",
           "valid": true,
           "rare": false
@@ -3142,7 +3142,7 @@
         {
           "full": "dǎng",
           "num": "dang3",
-          "char": "党",
+          "char": "挡",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -3150,7 +3150,7 @@
         {
           "full": "dàng",
           "num": "dang4",
-          "char": "荡",
+          "char": "当",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -3192,7 +3192,7 @@
         {
           "full": "dǎo",
           "num": "dao3",
-          "char": "导",
+          "char": "倒",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -3234,7 +3234,7 @@
         {
           "full": "dé",
           "num": "de2",
-          "char": "德",
+          "char": "得",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -3258,7 +3258,7 @@
         {
           "full": "de",
           "num": "de5",
-          "char": "得",
+          "char": "地",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -3376,7 +3376,7 @@
         {
           "full": "dēng",
           "num": "deng1",
-          "char": "登",
+          "char": "灯",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -3400,7 +3400,7 @@
         {
           "full": "dèng",
           "num": "deng4",
-          "char": "邓",
+          "char": "瞪",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -3442,7 +3442,7 @@
         {
           "full": "dǐ",
           "num": "di3",
-          "char": "抵",
+          "char": "底",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -3450,7 +3450,7 @@
         {
           "full": "dì",
           "num": "di4",
-          "char": "弟",
+          "char": "地",
           "freq": "23",
           "valid": true,
           "rare": false
@@ -3542,7 +3542,7 @@
         {
           "full": "diǎn",
           "num": "dian3",
-          "char": "典",
+          "char": "点",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -3576,7 +3576,7 @@
         {
           "full": "diāo",
           "num": "diao1",
-          "char": "刁",
+          "char": "叼",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -3600,7 +3600,7 @@
         {
           "full": "diào",
           "num": "diao4",
-          "char": "吊",
+          "char": "掉",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -3626,7 +3626,7 @@
         {
           "full": "diē",
           "num": "die1",
-          "char": "爹",
+          "char": "跌",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -3634,7 +3634,7 @@
         {
           "full": "dié",
           "num": "die2",
-          "char": "迭",
+          "char": "叠",
           "freq": "21",
           "valid": true,
           "rare": false
@@ -3642,7 +3642,7 @@
         {
           "full": "diě",
           "num": "die3",
-          "char": "𡖐",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -3650,7 +3650,7 @@
         {
           "full": "diè",
           "num": "die4",
-          "char": "𠅗",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -3676,7 +3676,7 @@
         {
           "full": "dīng",
           "num": "ding1",
-          "char": "叮",
+          "char": "丁",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -3792,7 +3792,7 @@
         {
           "full": "dǒng",
           "num": "dong3",
-          "char": "董",
+          "char": "懂",
           "freq": "2",
           "valid": true,
           "rare": false
@@ -3826,7 +3826,7 @@
         {
           "full": "dōu",
           "num": "dou1",
-          "char": "兜",
+          "char": "都",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -3850,7 +3850,7 @@
         {
           "full": "dòu",
           "num": "dou4",
-          "char": "豆",
+          "char": "斗",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -3884,7 +3884,7 @@
         {
           "full": "dú",
           "num": "du2",
-          "char": "毒",
+          "char": "读",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -3900,7 +3900,7 @@
         {
           "full": "dù",
           "num": "du4",
-          "char": "杜",
+          "char": "度",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -4000,7 +4000,7 @@
         {
           "full": "duì",
           "num": "dui4",
-          "char": "队",
+          "char": "对",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -4050,7 +4050,7 @@
         {
           "full": "dùn",
           "num": "dun4",
-          "char": "钝",
+          "char": "顿",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -4150,7 +4150,7 @@
         {
           "full": "è",
           "num": "e4",
-          "char": "扼",
+          "char": "饿",
           "freq": "28",
           "valid": true,
           "rare": false
@@ -4384,7 +4384,7 @@
         {
           "full": "ér",
           "num": "er2",
-          "char": "儿",
+          "char": "而",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -4434,7 +4434,7 @@
         {
           "full": "fá",
           "num": "fa2",
-          "char": "乏",
+          "char": "罚",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -4458,7 +4458,7 @@
         {
           "full": "fa",
           "num": "fa5",
-          "char": "𠲎",
+          "char": "",
           "freq": "1",
           "valid": true,
           "rare": true
@@ -4476,7 +4476,7 @@
         {
           "full": "fān",
           "num": "fan1",
-          "char": "帆",
+          "char": "翻",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -4484,7 +4484,7 @@
         {
           "full": "fán",
           "num": "fan2",
-          "char": "凡",
+          "char": "烦",
           "freq": "17",
           "valid": true,
           "rare": false
@@ -4500,7 +4500,7 @@
         {
           "full": "fàn",
           "num": "fan4",
-          "char": "犯",
+          "char": "饭",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -4576,7 +4576,7 @@
         {
           "full": "fēi",
           "num": "fei1",
-          "char": "非",
+          "char": "飞",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -4600,7 +4600,7 @@
         {
           "full": "fèi",
           "num": "fei4",
-          "char": "吠",
+          "char": "费",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -4626,7 +4626,7 @@
         {
           "full": "fēn",
           "num": "fen1",
-          "char": "芬",
+          "char": "分",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -4700,7 +4700,7 @@
         {
           "full": "fèng",
           "num": "feng4",
-          "char": "凤",
+          "char": "缝",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -4876,7 +4876,7 @@
         {
           "full": "fū",
           "num": "fu1",
-          "char": "肤",
+          "char": "敷",
           "freq": "16",
           "valid": true,
           "rare": false
@@ -4884,7 +4884,7 @@
         {
           "full": "fú",
           "num": "fu2",
-          "char": "弗",
+          "char": "福",
           "freq": "56",
           "valid": true,
           "rare": false
@@ -5000,7 +5000,7 @@
         {
           "full": "gài",
           "num": "gai4",
-          "char": "丐",
+          "char": "盖",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -5026,7 +5026,7 @@
         {
           "full": "gān",
           "num": "gan1",
-          "char": "甘",
+          "char": "干",
           "freq": "17",
           "valid": true,
           "rare": false
@@ -5042,7 +5042,7 @@
         {
           "full": "gǎn",
           "num": "gan3",
-          "char": "秆",
+          "char": "赶",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -5050,7 +5050,7 @@
         {
           "full": "gàn",
           "num": "gan4",
-          "char": "赣",
+          "char": "干",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -5076,7 +5076,7 @@
         {
           "full": "gāng",
           "num": "gang1",
-          "char": "冈",
+          "char": "刚",
           "freq": "16",
           "valid": true,
           "rare": false
@@ -5176,7 +5176,7 @@
         {
           "full": "gē",
           "num": "ge1",
-          "char": "哥",
+          "char": "歌",
           "freq": "16",
           "valid": true,
           "rare": false
@@ -5184,7 +5184,7 @@
         {
           "full": "gé",
           "num": "ge2",
-          "char": "阁",
+          "char": "隔",
           "freq": "21",
           "valid": true,
           "rare": false
@@ -5276,7 +5276,7 @@
         {
           "full": "gēn",
           "num": "gen1",
-          "char": "根",
+          "char": "跟",
           "freq": "2",
           "valid": true,
           "rare": false
@@ -5376,7 +5376,7 @@
         {
           "full": "gōng",
           "num": "gong1",
-          "char": "工",
+          "char": "公",
           "freq": "17",
           "valid": true,
           "rare": false
@@ -5392,7 +5392,7 @@
         {
           "full": "gǒng",
           "num": "gong3",
-          "char": "巩",
+          "char": "拱",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -5442,7 +5442,7 @@
         {
           "full": "gǒu",
           "num": "gou3",
-          "char": "苟",
+          "char": "狗",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -5450,7 +5450,7 @@
         {
           "full": "gòu",
           "num": "gou4",
-          "char": "构",
+          "char": "够",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -5500,7 +5500,7 @@
         {
           "full": "gù",
           "num": "gu4",
-          "char": "固",
+          "char": "顾",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -5534,7 +5534,7 @@
         {
           "full": "guá",
           "num": "gua2",
-          "char": "𪇜",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -5550,7 +5550,7 @@
         {
           "full": "guà",
           "num": "gua4",
-          "char": "卦",
+          "char": "挂",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -5642,7 +5642,7 @@
         {
           "full": "guǎn",
           "num": "guan3",
-          "char": "馆",
+          "char": "管",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -5650,7 +5650,7 @@
         {
           "full": "guàn",
           "num": "guan4",
-          "char": "贯",
+          "char": "惯",
           "freq": "15",
           "valid": true,
           "rare": false
@@ -5742,7 +5742,7 @@
         {
           "full": "guǐ",
           "num": "gui3",
-          "char": "轨",
+          "char": "鬼",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -5842,7 +5842,7 @@
         {
           "full": "guǒ",
           "num": "guo3",
-          "char": "果",
+          "char": "裹",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -5934,7 +5934,7 @@
         {
           "full": "hái",
           "num": "hai2",
-          "char": "孩",
+          "char": "还",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -5950,7 +5950,7 @@
         {
           "full": "hài",
           "num": "hai4",
-          "char": "亥",
+          "char": "害",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -5992,7 +5992,7 @@
         {
           "full": "hǎn",
           "num": "han3",
-          "char": "罕",
+          "char": "喊",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -6000,7 +6000,7 @@
         {
           "full": "hàn",
           "num": "han4",
-          "char": "汉",
+          "char": "汗",
           "freq": "20",
           "valid": true,
           "rare": false
@@ -6034,7 +6034,7 @@
         {
           "full": "háng",
           "num": "hang2",
-          "char": "杭",
+          "char": "行",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -6100,7 +6100,7 @@
         {
           "full": "hào",
           "num": "hao4",
-          "char": "耗",
+          "char": "号",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -6134,7 +6134,7 @@
         {
           "full": "hé",
           "num": "he2",
-          "char": "禾",
+          "char": "和",
           "freq": "28",
           "valid": true,
           "rare": false
@@ -6284,7 +6284,7 @@
         {
           "full": "héng",
           "num": "heng2",
-          "char": "恒",
+          "char": "横",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -6326,7 +6326,7 @@
         {
           "full": "hōng",
           "num": "hong1",
-          "char": "烘",
+          "char": "轰",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -6334,7 +6334,7 @@
         {
           "full": "hóng",
           "num": "hong2",
-          "char": "弘",
+          "char": "红",
           "freq": "22",
           "valid": true,
           "rare": false
@@ -6384,7 +6384,7 @@
         {
           "full": "hóu",
           "num": "hou2",
-          "char": "喉",
+          "char": "猴",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -6434,7 +6434,7 @@
         {
           "full": "hú",
           "num": "hu2",
-          "char": "狐",
+          "char": "湖",
           "freq": "25",
           "valid": true,
           "rare": false
@@ -6450,7 +6450,7 @@
         {
           "full": "hù",
           "num": "hu4",
-          "char": "互",
+          "char": "户",
           "freq": "20",
           "valid": true,
           "rare": false
@@ -6484,7 +6484,7 @@
         {
           "full": "huá",
           "num": "hua2",
-          "char": "猾",
+          "char": "划",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -6500,7 +6500,7 @@
         {
           "full": "huà",
           "num": "hua4",
-          "char": "画",
+          "char": "话",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -6584,7 +6584,7 @@
         {
           "full": "huán",
           "num": "huan2",
-          "char": "环",
+          "char": "还",
           "freq": "22",
           "valid": true,
           "rare": false
@@ -6600,7 +6600,7 @@
         {
           "full": "huàn",
           "num": "huan4",
-          "char": "幻",
+          "char": "换",
           "freq": "17",
           "valid": true,
           "rare": false
@@ -6626,7 +6626,7 @@
         {
           "full": "huāng",
           "num": "huang1",
-          "char": "荒",
+          "char": "慌",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -6634,7 +6634,7 @@
         {
           "full": "huáng",
           "num": "huang2",
-          "char": "皇",
+          "char": "黄",
           "freq": "25",
           "valid": true,
           "rare": false
@@ -6642,7 +6642,7 @@
         {
           "full": "huǎng",
           "num": "huang3",
-          "char": "恍",
+          "char": "晃",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -6692,7 +6692,7 @@
         {
           "full": "huǐ",
           "num": "hui3",
-          "char": "悔",
+          "char": "毁",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -6700,7 +6700,7 @@
         {
           "full": "huì",
           "num": "hui4",
-          "char": "卉",
+          "char": "会",
           "freq": "37",
           "valid": true,
           "rare": false
@@ -6734,7 +6734,7 @@
         {
           "full": "hún",
           "num": "hun2",
-          "char": "浑",
+          "char": "魂",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -6826,7 +6826,7 @@
         {
           "full": "jī",
           "num": "ji1",
-          "char": "机",
+          "char": "鸡",
           "freq": "46",
           "valid": true,
           "rare": false
@@ -6834,7 +6834,7 @@
         {
           "full": "jí",
           "num": "ji2",
-          "char": "及",
+          "char": "级",
           "freq": "37",
           "valid": true,
           "rare": false
@@ -6842,7 +6842,7 @@
         {
           "full": "jǐ",
           "num": "ji3",
-          "char": "己",
+          "char": "几",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -6850,7 +6850,7 @@
         {
           "full": "jì",
           "num": "ji4",
-          "char": "计",
+          "char": "记",
           "freq": "50",
           "valid": true,
           "rare": false
@@ -6876,7 +6876,7 @@
         {
           "full": "jiā",
           "num": "jia1",
-          "char": "加",
+          "char": "家",
           "freq": "23",
           "valid": true,
           "rare": false
@@ -6892,7 +6892,7 @@
         {
           "full": "jiǎ",
           "num": "jia3",
-          "char": "甲",
+          "char": "假",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -6900,7 +6900,7 @@
         {
           "full": "jià",
           "num": "jia4",
-          "char": "驾",
+          "char": "架",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -6926,7 +6926,7 @@
         {
           "full": "jiān",
           "num": "jian1",
-          "char": "尖",
+          "char": "间",
           "freq": "31",
           "valid": true,
           "rare": false
@@ -6942,7 +6942,7 @@
         {
           "full": "jiǎn",
           "num": "jian3",
-          "char": "拣",
+          "char": "减",
           "freq": "27",
           "valid": true,
           "rare": false
@@ -6950,7 +6950,7 @@
         {
           "full": "jiàn",
           "num": "jian4",
-          "char": "件",
+          "char": "见",
           "freq": "30",
           "valid": true,
           "rare": false
@@ -7000,7 +7000,7 @@
         {
           "full": "jiàng",
           "num": "jiang4",
-          "char": "匠",
+          "char": "降",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -7026,7 +7026,7 @@
         {
           "full": "jiāo",
           "num": "jiao1",
-          "char": "交",
+          "char": "教",
           "freq": "24",
           "valid": true,
           "rare": false
@@ -7034,7 +7034,7 @@
         {
           "full": "jiáo",
           "num": "jiao2",
-          "char": "矫",
+          "char": "嚼",
           "freq": "2",
           "valid": true,
           "rare": false
@@ -7042,7 +7042,7 @@
         {
           "full": "jiǎo",
           "num": "jiao3",
-          "char": "狡",
+          "char": "角",
           "freq": "21",
           "valid": true,
           "rare": false
@@ -7076,7 +7076,7 @@
         {
           "full": "jiē",
           "num": "jie1",
-          "char": "阶",
+          "char": "接",
           "freq": "15",
           "valid": true,
           "rare": false
@@ -7084,7 +7084,7 @@
         {
           "full": "jié",
           "num": "jie2",
-          "char": "劫",
+          "char": "节",
           "freq": "33",
           "valid": true,
           "rare": false
@@ -7092,7 +7092,7 @@
         {
           "full": "jiě",
           "num": "jie3",
-          "char": "姐",
+          "char": "解",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -7100,7 +7100,7 @@
         {
           "full": "jiè",
           "num": "jie4",
-          "char": "介",
+          "char": "借",
           "freq": "17",
           "valid": true,
           "rare": false
@@ -7126,7 +7126,7 @@
         {
           "full": "jīn",
           "num": "jin1",
-          "char": "今",
+          "char": "斤",
           "freq": "13",
           "valid": true,
           "rare": false
@@ -7142,7 +7142,7 @@
         {
           "full": "jǐn",
           "num": "jin3",
-          "char": "紧",
+          "char": "仅",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -7176,7 +7176,7 @@
         {
           "full": "jīng",
           "num": "jing1",
-          "char": "京",
+          "char": "精",
           "freq": "20",
           "valid": true,
           "rare": false
@@ -7200,7 +7200,7 @@
         {
           "full": "jìng",
           "num": "jing4",
-          "char": "径",
+          "char": "静",
           "freq": "20",
           "valid": true,
           "rare": false
@@ -7276,7 +7276,7 @@
         {
           "full": "jiū",
           "num": "jiu1",
-          "char": "究",
+          "char": "揪",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -7300,7 +7300,7 @@
         {
           "full": "jiù",
           "num": "jiu4",
-          "char": "旧",
+          "char": "就",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -7342,7 +7342,7 @@
         {
           "full": "jǔ",
           "num": "ju3",
-          "char": "矩",
+          "char": "举",
           "freq": "15",
           "valid": true,
           "rare": false
@@ -7350,7 +7350,7 @@
         {
           "full": "jù",
           "num": "ju4",
-          "char": "巨",
+          "char": "句",
           "freq": "31",
           "valid": true,
           "rare": false
@@ -7400,7 +7400,7 @@
         {
           "full": "juàn",
           "num": "juan4",
-          "char": "倦",
+          "char": "卷",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -7434,7 +7434,7 @@
         {
           "full": "jué",
           "num": "jue2",
-          "char": "决",
+          "char": "绝",
           "freq": "39",
           "valid": true,
           "rare": false
@@ -7542,7 +7542,7 @@
         {
           "full": "kǎ",
           "num": "ka3",
-          "char": "咯",
+          "char": "卡",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -7626,7 +7626,7 @@
         {
           "full": "kān",
           "num": "kan1",
-          "char": "刊",
+          "char": "看",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -7642,7 +7642,7 @@
         {
           "full": "kǎn",
           "num": "kan3",
-          "char": "坎",
+          "char": "砍",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -7750,7 +7750,7 @@
         {
           "full": "kào",
           "num": "kao4",
-          "char": "铐",
+          "char": "靠",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -7784,7 +7784,7 @@
         {
           "full": "ké",
           "num": "ke2",
-          "char": "壳",
+          "char": "咳",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -7800,7 +7800,7 @@
         {
           "full": "kè",
           "num": "ke4",
-          "char": "克",
+          "char": "课",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -7876,7 +7876,7 @@
         {
           "full": "kēn",
           "num": "ken1",
-          "char": "𩎤",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -8000,7 +8000,7 @@
         {
           "full": "kòng",
           "num": "kong4",
-          "char": "控",
+          "char": "空",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -8050,7 +8050,7 @@
         {
           "full": "kòu",
           "num": "kou4",
-          "char": "叩",
+          "char": "扣",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -8076,7 +8076,7 @@
         {
           "full": "kū",
           "num": "ku1",
-          "char": "枯",
+          "char": "哭",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -8084,7 +8084,7 @@
         {
           "full": "kú",
           "num": "ku2",
-          "char": "𦛏",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -8150,7 +8150,7 @@
         {
           "full": "kuà",
           "num": "kua4",
-          "char": "挎",
+          "char": "跨",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -8200,7 +8200,7 @@
         {
           "full": "kuài",
           "num": "kuai4",
-          "char": "快",
+          "char": "块",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -8300,7 +8300,7 @@
         {
           "full": "kuàng",
           "num": "kuang4",
-          "char": "旷",
+          "char": "矿",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -8476,7 +8476,7 @@
         {
           "full": "lā",
           "num": "la1",
-          "char": "垃",
+          "char": "拉",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -8550,7 +8550,7 @@
         {
           "full": "lài",
           "num": "lai4",
-          "char": "睐",
+          "char": "赖",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -8558,7 +8558,7 @@
         {
           "full": "lai",
           "num": "lai5",
-          "char": "𫪁",
+          "char": "",
           "freq": "1",
           "valid": true,
           "rare": true
@@ -8584,7 +8584,7 @@
         {
           "full": "lán",
           "num": "lan2",
-          "char": "兰",
+          "char": "蓝",
           "freq": "16",
           "valid": true,
           "rare": false
@@ -8592,7 +8592,7 @@
         {
           "full": "lǎn",
           "num": "lan3",
-          "char": "览",
+          "char": "懒",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -8684,7 +8684,7 @@
         {
           "full": "láo",
           "num": "lao2",
-          "char": "劳",
+          "char": "牢",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -8750,7 +8750,7 @@
         {
           "full": "lè",
           "num": "le4",
-          "char": "勒",
+          "char": "乐",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -8800,7 +8800,7 @@
         {
           "full": "lèi",
           "num": "lei4",
-          "char": "类",
+          "char": "累",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -8884,7 +8884,7 @@
         {
           "full": "lí",
           "num": "li2",
-          "char": "厘",
+          "char": "离",
           "freq": "30",
           "valid": true,
           "rare": false
@@ -8892,7 +8892,7 @@
         {
           "full": "lǐ",
           "num": "li3",
-          "char": "礼",
+          "char": "里",
           "freq": "16",
           "valid": true,
           "rare": false
@@ -8992,7 +8992,7 @@
         {
           "full": "liǎn",
           "num": "lian3",
-          "char": "敛",
+          "char": "脸",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -9034,7 +9034,7 @@
         {
           "full": "liáng",
           "num": "liang2",
-          "char": "良",
+          "char": "凉",
           "freq": "13",
           "valid": true,
           "rare": false
@@ -9084,7 +9084,7 @@
         {
           "full": "liáo",
           "num": "liao2",
-          "char": "疗",
+          "char": "聊",
           "freq": "19",
           "valid": true,
           "rare": false
@@ -9184,7 +9184,7 @@
         {
           "full": "lín",
           "num": "lin2",
-          "char": "林",
+          "char": "临",
           "freq": "22",
           "valid": true,
           "rare": false
@@ -9234,7 +9234,7 @@
         {
           "full": "líng",
           "num": "ling2",
-          "char": "玲",
+          "char": "铃",
           "freq": "35",
           "valid": true,
           "rare": false
@@ -9242,7 +9242,7 @@
         {
           "full": "lǐng",
           "num": "ling3",
-          "char": "岭",
+          "char": "领",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -9250,7 +9250,7 @@
         {
           "full": "lìng",
           "num": "ling4",
-          "char": "另",
+          "char": "令",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -9434,7 +9434,7 @@
         {
           "full": "lóu",
           "num": "lou2",
-          "char": "娄",
+          "char": "楼",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -9442,7 +9442,7 @@
         {
           "full": "lǒu",
           "num": "lou3",
-          "char": "篓",
+          "char": "搂",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -9450,7 +9450,7 @@
         {
           "full": "lòu",
           "num": "lou4",
-          "char": "陋",
+          "char": "漏",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -9500,7 +9500,7 @@
         {
           "full": "lù",
           "num": "lu4",
-          "char": "录",
+          "char": "路",
           "freq": "35",
           "valid": true,
           "rare": false
@@ -9542,7 +9542,7 @@
         {
           "full": "lǚ",
           "num": "lü3",
-          "char": "吕",
+          "char": "铝",
           "freq": "13",
           "valid": true,
           "rare": false
@@ -9550,7 +9550,7 @@
         {
           "full": "lǜ",
           "num": "lü4",
-          "char": "律",
+          "char": "绿",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -9734,7 +9734,7 @@
         {
           "full": "lún",
           "num": "lun2",
-          "char": "仑",
+          "char": "轮",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -9742,7 +9742,7 @@
         {
           "full": "lǔn",
           "num": "lun3",
-          "char": "𫭢",
+          "char": "",
           "freq": "1",
           "valid": true,
           "rare": true
@@ -9800,7 +9800,7 @@
         {
           "full": "luò",
           "num": "luo4",
-          "char": "洛",
+          "char": "落",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -9858,7 +9858,7 @@
         {
           "full": "ma",
           "num": "ma5",
-          "char": "嘛",
+          "char": "吗",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -9900,7 +9900,7 @@
         {
           "full": "mài",
           "num": "mai4",
-          "char": "迈",
+          "char": "卖",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -9950,7 +9950,7 @@
         {
           "full": "màn",
           "num": "man4",
-          "char": "曼",
+          "char": "慢",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -10050,7 +10050,7 @@
         {
           "full": "mào",
           "num": "mao4",
-          "char": "茂",
+          "char": "冒",
           "freq": "19",
           "valid": true,
           "rare": false
@@ -10134,7 +10134,7 @@
         {
           "full": "méi",
           "num": "mei2",
-          "char": "眉",
+          "char": "没",
           "freq": "22",
           "valid": true,
           "rare": false
@@ -10234,7 +10234,7 @@
         {
           "full": "méng",
           "num": "meng2",
-          "char": "萌",
+          "char": "蒙",
           "freq": "17",
           "valid": true,
           "rare": false
@@ -10250,7 +10250,7 @@
         {
           "full": "mèng",
           "num": "meng4",
-          "char": "孟",
+          "char": "梦",
           "freq": "2",
           "valid": true,
           "rare": false
@@ -10300,7 +10300,7 @@
         {
           "full": "mì",
           "num": "mi4",
-          "char": "觅",
+          "char": "密",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -10334,7 +10334,7 @@
         {
           "full": "mián",
           "num": "mian2",
-          "char": "眠",
+          "char": "棉",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -10434,7 +10434,7 @@
         {
           "full": "mié",
           "num": "mie2",
-          "char": "𥄲",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -10534,7 +10534,7 @@
         {
           "full": "míng",
           "num": "ming2",
-          "char": "明",
+          "char": "名",
           "freq": "13",
           "valid": true,
           "rare": false
@@ -10592,7 +10592,7 @@
         {
           "full": "miǔ",
           "num": "miu3",
-          "char": "𨱯",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -10634,7 +10634,7 @@
         {
           "full": "mó",
           "num": "mo2",
-          "char": "馍",
+          "char": "膜",
           "freq": "15",
           "valid": true,
           "rare": false
@@ -10650,7 +10650,7 @@
         {
           "full": "mò",
           "num": "mo4",
-          "char": "茉",
+          "char": "末",
           "freq": "31",
           "valid": true,
           "rare": false
@@ -10750,7 +10750,7 @@
         {
           "full": "mù",
           "num": "mu4",
-          "char": "木",
+          "char": "墓",
           "freq": "16",
           "valid": true,
           "rare": false
@@ -10792,7 +10792,7 @@
         {
           "full": "nǎ",
           "num": "na3",
-          "char": "那",
+          "char": "哪",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -10800,7 +10800,7 @@
         {
           "full": "nà",
           "num": "na4",
-          "char": "纳",
+          "char": "那",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -10842,7 +10842,7 @@
         {
           "full": "nǎi",
           "num": "nai3",
-          "char": "乃",
+          "char": "奶",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -10850,7 +10850,7 @@
         {
           "full": "nài",
           "num": "nai4",
-          "char": "奈",
+          "char": "耐",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -11084,7 +11084,7 @@
         {
           "full": "néi",
           "num": "nei2",
-          "char": "𨡌",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -11192,7 +11192,7 @@
         {
           "full": "něng",
           "num": "neng3",
-          "char": "𠹌",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -11234,7 +11234,7 @@
         {
           "full": "ní",
           "num": "ni2",
-          "char": "尼",
+          "char": "泥",
           "freq": "17",
           "valid": true,
           "rare": false
@@ -11242,7 +11242,7 @@
         {
           "full": "nǐ",
           "num": "ni3",
-          "char": "拟",
+          "char": "你",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -11534,7 +11534,7 @@
         {
           "full": "níng",
           "num": "ning2",
-          "char": "狞",
+          "char": "拧",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -11634,7 +11634,7 @@
         {
           "full": "nóng",
           "num": "nong2",
-          "char": "农",
+          "char": "浓",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -11692,7 +11692,7 @@
         {
           "full": "nǒu",
           "num": "nou3",
-          "char": "𡝦",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -11850,7 +11850,7 @@
         {
           "full": "nuàn",
           "num": "nuan4",
-          "char": "𪋐",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -12084,7 +12084,7 @@
         {
           "full": "óu",
           "num": "ou2",
-          "char": "𫪘",
+          "char": "",
           "freq": "1",
           "valid": true,
           "rare": false
@@ -12142,7 +12142,7 @@
         {
           "full": "pǎ",
           "num": "pa3",
-          "char": "𥩙",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -12184,7 +12184,7 @@
         {
           "full": "pái",
           "num": "pai2",
-          "char": "徘",
+          "char": "排",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -12200,7 +12200,7 @@
         {
           "full": "pài",
           "num": "pai4",
-          "char": "湃",
+          "char": "派",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -12226,7 +12226,7 @@
         {
           "full": "pān",
           "num": "pan1",
-          "char": "潘",
+          "char": "攀",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -12242,7 +12242,7 @@
         {
           "full": "pǎn",
           "num": "pan3",
-          "char": "𧺾",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -12334,7 +12334,7 @@
         {
           "full": "páo",
           "num": "pao2",
-          "char": "袍",
+          "char": "刨",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -12400,7 +12400,7 @@
         {
           "full": "pèi",
           "num": "pei4",
-          "char": "沛",
+          "char": "配",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -12626,7 +12626,7 @@
         {
           "full": "piān",
           "num": "pian1",
-          "char": "偏",
+          "char": "篇",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -12650,7 +12650,7 @@
         {
           "full": "piàn",
           "num": "pian4",
-          "char": "骗",
+          "char": "片",
           "freq": "2",
           "valid": true,
           "rare": false
@@ -12676,7 +12676,7 @@
         {
           "full": "piāo",
           "num": "piao1",
-          "char": "飘",
+          "char": "漂",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -12876,7 +12876,7 @@
         {
           "full": "pō",
           "num": "po1",
-          "char": "坡",
+          "char": "泼",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -12992,7 +12992,7 @@
         {
           "full": "pǔ",
           "num": "pu3",
-          "char": "圃",
+          "char": "谱",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -13034,7 +13034,7 @@
         {
           "full": "qí",
           "num": "qi2",
-          "char": "歧",
+          "char": "骑",
           "freq": "46",
           "valid": true,
           "rare": false
@@ -13042,7 +13042,7 @@
         {
           "full": "qǐ",
           "num": "qi3",
-          "char": "乞",
+          "char": "起",
           "freq": "17",
           "valid": true,
           "rare": false
@@ -13142,7 +13142,7 @@
         {
           "full": "qiǎn",
           "num": "qian3",
-          "char": "遣",
+          "char": "浅",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -13234,7 +13234,7 @@
         {
           "full": "qiáo",
           "num": "qiao2",
-          "char": "乔",
+          "char": "桥",
           "freq": "15",
           "valid": true,
           "rare": false
@@ -13250,7 +13250,7 @@
         {
           "full": "qiào",
           "num": "qiao4",
-          "char": "俏",
+          "char": "翘",
           "freq": "13",
           "valid": true,
           "rare": false
@@ -13326,7 +13326,7 @@
         {
           "full": "qīn",
           "num": "qin1",
-          "char": "钦",
+          "char": "亲",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -13334,7 +13334,7 @@
         {
           "full": "qín",
           "num": "qin2",
-          "char": "芹",
+          "char": "琴",
           "freq": "18",
           "valid": true,
           "rare": false
@@ -13376,7 +13376,7 @@
         {
           "full": "qīng",
           "num": "qing1",
-          "char": "青",
+          "char": "轻",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -13384,7 +13384,7 @@
         {
           "full": "qíng",
           "num": "qing2",
-          "char": "情",
+          "char": "晴",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -13392,7 +13392,7 @@
         {
           "full": "qǐng",
           "num": "qing3",
-          "char": "顷",
+          "char": "请",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -13450,7 +13450,7 @@
         {
           "full": "qiòng",
           "num": "qiong4",
-          "char": "𢮍",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -13484,7 +13484,7 @@
         {
           "full": "qiú",
           "num": "qiu2",
-          "char": "囚",
+          "char": "球",
           "freq": "20",
           "valid": true,
           "rare": false
@@ -13526,7 +13526,7 @@
         {
           "full": "qū",
           "num": "qu1",
-          "char": "岖",
+          "char": "区",
           "freq": "25",
           "valid": true,
           "rare": false
@@ -13584,7 +13584,7 @@
         {
           "full": "quán",
           "num": "quan2",
-          "char": "权",
+          "char": "全",
           "freq": "19",
           "valid": true,
           "rare": false
@@ -13692,7 +13692,7 @@
         {
           "full": "qǔn",
           "num": "qun3",
-          "char": "𦃢",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -13742,7 +13742,7 @@
         {
           "full": "rǎn",
           "num": "ran3",
-          "char": "冉",
+          "char": "染",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -13750,7 +13750,7 @@
         {
           "full": "ràn",
           "num": "ran4",
-          "char": "𥣹",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -13792,7 +13792,7 @@
         {
           "full": "rǎng",
           "num": "rang3",
-          "char": "壤",
+          "char": "嚷",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -13950,7 +13950,7 @@
         {
           "full": "rèn",
           "num": "ren4",
-          "char": "刃",
+          "char": "任",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -14084,7 +14084,7 @@
         {
           "full": "róng",
           "num": "rong2",
-          "char": "容",
+          "char": "融",
           "freq": "16",
           "valid": true,
           "rare": false
@@ -14134,7 +14134,7 @@
         {
           "full": "róu",
           "num": "rou2",
-          "char": "柔",
+          "char": "揉",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -14300,7 +14300,7 @@
         {
           "full": "ruàn",
           "num": "ruan4",
-          "char": "𨨰",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -14384,7 +14384,7 @@
         {
           "full": "rún",
           "num": "run2",
-          "char": "𥆧",
+          "char": "",
           "freq": "1",
           "valid": true,
           "rare": false
@@ -14392,7 +14392,7 @@
         {
           "full": "rǔn",
           "num": "run3",
-          "char": "𠷀",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -14526,7 +14526,7 @@
         {
           "full": "sāi",
           "num": "sai1",
-          "char": "腮",
+          "char": "塞",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -14692,7 +14692,7 @@
         {
           "full": "sǎo",
           "num": "sao3",
-          "char": "嫂",
+          "char": "扫",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -14750,7 +14750,7 @@
         {
           "full": "sè",
           "num": "se4",
-          "char": "涩",
+          "char": "色",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -14842,7 +14842,7 @@
         {
           "full": "sěn",
           "num": "sen3",
-          "char": "𩕌",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -14900,7 +14900,7 @@
         {
           "full": "sèng",
           "num": "seng4",
-          "char": "𡬙",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -15034,7 +15034,7 @@
         {
           "full": "shán",
           "num": "shan2",
-          "char": "𧨾",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -15050,7 +15050,7 @@
         {
           "full": "shàn",
           "num": "shan4",
-          "char": "善",
+          "char": "扇",
           "freq": "26",
           "valid": true,
           "rare": false
@@ -15076,7 +15076,7 @@
         {
           "full": "shāng",
           "num": "shang1",
-          "char": "商",
+          "char": "伤",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -15092,7 +15092,7 @@
         {
           "full": "shǎng",
           "num": "shang3",
-          "char": "晌",
+          "char": "赏",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -15100,7 +15100,7 @@
         {
           "full": "shàng",
           "num": "shang4",
-          "char": "尚",
+          "char": "上",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -15184,7 +15184,7 @@
         {
           "full": "shé",
           "num": "she2",
-          "char": "舌",
+          "char": "蛇",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -15200,7 +15200,7 @@
         {
           "full": "shè",
           "num": "she4",
-          "char": "设",
+          "char": "社",
           "freq": "13",
           "valid": true,
           "rare": false
@@ -15326,7 +15326,7 @@
         {
           "full": "shēng",
           "num": "sheng1",
-          "char": "升",
+          "char": "生",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -15350,7 +15350,7 @@
         {
           "full": "shèng",
           "num": "sheng4",
-          "char": "圣",
+          "char": "胜",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -15392,7 +15392,7 @@
         {
           "full": "shǐ",
           "num": "shi3",
-          "char": "史",
+          "char": "使",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -15400,7 +15400,7 @@
         {
           "full": "shì",
           "num": "shi4",
-          "char": "士",
+          "char": "事",
           "freq": "43",
           "valid": true,
           "rare": false
@@ -15450,7 +15450,7 @@
         {
           "full": "shòu",
           "num": "shou4",
-          "char": "寿",
+          "char": "受",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -15484,7 +15484,7 @@
         {
           "full": "shú",
           "num": "shu2",
-          "char": "赎",
+          "char": "熟",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -15492,7 +15492,7 @@
         {
           "full": "shǔ",
           "num": "shu3",
-          "char": "暑",
+          "char": "数",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -15500,7 +15500,7 @@
         {
           "full": "shù",
           "num": "shu4",
-          "char": "束",
+          "char": "树",
           "freq": "18",
           "valid": true,
           "rare": false
@@ -15750,7 +15750,7 @@
         {
           "full": "shuì",
           "num": "shui4",
-          "char": "税",
+          "char": "睡",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -15876,7 +15876,7 @@
         {
           "full": "sī",
           "num": "si1",
-          "char": "司",
+          "char": "丝",
           "freq": "24",
           "valid": true,
           "rare": false
@@ -15900,7 +15900,7 @@
         {
           "full": "sì",
           "num": "si4",
-          "char": "巳",
+          "char": "四",
           "freq": "21",
           "valid": true,
           "rare": false
@@ -15934,7 +15934,7 @@
         {
           "full": "sóng",
           "num": "song2",
-          "char": "𪨊",
+          "char": "",
           "freq": "1",
           "valid": true,
           "rare": false
@@ -15950,7 +15950,7 @@
         {
           "full": "sòng",
           "num": "song4",
-          "char": "讼",
+          "char": "送",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -16026,7 +16026,7 @@
         {
           "full": "sū",
           "num": "su1",
-          "char": "苏",
+          "char": "酥",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -16042,7 +16042,7 @@
         {
           "full": "sǔ",
           "num": "su3",
-          "char": "𣷶",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -16050,7 +16050,7 @@
         {
           "full": "sù",
           "num": "su4",
-          "char": "诉",
+          "char": "素",
           "freq": "25",
           "valid": true,
           "rare": false
@@ -16100,7 +16100,7 @@
         {
           "full": "suàn",
           "num": "suan4",
-          "char": "蒜",
+          "char": "算",
           "freq": "3",
           "valid": true,
           "rare": false
@@ -16134,7 +16134,7 @@
         {
           "full": "suí",
           "num": "sui2",
-          "char": "隋",
+          "char": "随",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -16226,7 +16226,7 @@
         {
           "full": "suō",
           "num": "suo1",
-          "char": "梭",
+          "char": "缩",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -16300,7 +16300,7 @@
         {
           "full": "tà",
           "num": "ta4",
-          "char": "蹋",
+          "char": "踏",
           "freq": "15",
           "valid": true,
           "rare": false
@@ -16334,7 +16334,7 @@
         {
           "full": "tái",
           "num": "tai2",
-          "char": "抬",
+          "char": "台",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -16384,7 +16384,7 @@
         {
           "full": "tán",
           "num": "tan2",
-          "char": "坛",
+          "char": "谈",
           "freq": "20",
           "valid": true,
           "rare": false
@@ -16400,7 +16400,7 @@
         {
           "full": "tàn",
           "num": "tan4",
-          "char": "叹",
+          "char": "炭",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -16434,7 +16434,7 @@
         {
           "full": "táng",
           "num": "tang2",
-          "char": "唐",
+          "char": "糖",
           "freq": "17",
           "valid": true,
           "rare": false
@@ -16442,7 +16442,7 @@
         {
           "full": "tǎng",
           "num": "tang3",
-          "char": "淌",
+          "char": "躺",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -16450,7 +16450,7 @@
         {
           "full": "tàng",
           "num": "tang4",
-          "char": "烫",
+          "char": "趟",
           "freq": "2",
           "valid": true,
           "rare": false
@@ -16476,7 +16476,7 @@
         {
           "full": "tāo",
           "num": "tao1",
-          "char": "涛",
+          "char": "掏",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -16676,7 +16676,7 @@
         {
           "full": "tī",
           "num": "ti1",
-          "char": "梯",
+          "char": "踢",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -16684,7 +16684,7 @@
         {
           "full": "tí",
           "num": "ti2",
-          "char": "啼",
+          "char": "提",
           "freq": "15",
           "valid": true,
           "rare": false
@@ -16700,7 +16700,7 @@
         {
           "full": "tì",
           "num": "ti4",
-          "char": "屉",
+          "char": "替",
           "freq": "17",
           "valid": true,
           "rare": false
@@ -16734,7 +16734,7 @@
         {
           "full": "tián",
           "num": "tian2",
-          "char": "田",
+          "char": "甜",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -16884,7 +16884,7 @@
         {
           "full": "tíng",
           "num": "ting2",
-          "char": "廷",
+          "char": "停",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -16934,7 +16934,7 @@
         {
           "full": "tóng",
           "num": "tong2",
-          "char": "彤",
+          "char": "同",
           "freq": "27",
           "valid": true,
           "rare": false
@@ -16942,7 +16942,7 @@
         {
           "full": "tǒng",
           "num": "tong3",
-          "char": "统",
+          "char": "捅",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -17026,7 +17026,7 @@
         {
           "full": "tū",
           "num": "tu1",
-          "char": "突",
+          "char": "凸",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -17050,7 +17050,7 @@
         {
           "full": "tù",
           "num": "tu4",
-          "char": "兔",
+          "char": "吐",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -17184,7 +17184,7 @@
         {
           "full": "tún",
           "num": "tun2",
-          "char": "豚",
+          "char": "屯",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -17226,7 +17226,7 @@
         {
           "full": "tuō",
           "num": "tuo1",
-          "char": "拖",
+          "char": "脱",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -17234,7 +17234,7 @@
         {
           "full": "tuó",
           "num": "tuo2",
-          "char": "驼",
+          "char": "驮",
           "freq": "18",
           "valid": true,
           "rare": false
@@ -17384,7 +17384,7 @@
         {
           "full": "wán",
           "num": "wan2",
-          "char": "丸",
+          "char": "完",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -17392,7 +17392,7 @@
         {
           "full": "wǎn",
           "num": "wan3",
-          "char": "宛",
+          "char": "晚",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -17400,7 +17400,7 @@
         {
           "full": "wàn",
           "num": "wan4",
-          "char": "腕",
+          "char": "万",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -17434,7 +17434,7 @@
         {
           "full": "wáng",
           "num": "wang2",
-          "char": "亡",
+          "char": "王",
           "freq": "2",
           "valid": true,
           "rare": false
@@ -17450,7 +17450,7 @@
         {
           "full": "wàng",
           "num": "wang4",
-          "char": "妄",
+          "char": "忘",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -17484,7 +17484,7 @@
         {
           "full": "wéi",
           "num": "wei2",
-          "char": "违",
+          "char": "为",
           "freq": "22",
           "valid": true,
           "rare": false
@@ -17500,7 +17500,7 @@
         {
           "full": "wèi",
           "num": "wei4",
-          "char": "卫",
+          "char": "为",
           "freq": "25",
           "valid": true,
           "rare": false
@@ -17534,7 +17534,7 @@
         {
           "full": "wén",
           "num": "wen2",
-          "char": "文",
+          "char": "闻",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -17542,7 +17542,7 @@
         {
           "full": "wěn",
           "num": "wen3",
-          "char": "吻",
+          "char": "稳",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -17650,7 +17650,7 @@
         {
           "full": "wò",
           "num": "wo4",
-          "char": "沃",
+          "char": "握",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -17676,7 +17676,7 @@
         {
           "full": "wū",
           "num": "wu1",
-          "char": "污",
+          "char": "屋",
           "freq": "13",
           "valid": true,
           "rare": false
@@ -17684,7 +17684,7 @@
         {
           "full": "wú",
           "num": "wu2",
-          "char": "芜",
+          "char": "无",
           "freq": "16",
           "valid": true,
           "rare": false
@@ -17700,7 +17700,7 @@
         {
           "full": "wù",
           "num": "wu4",
-          "char": "勿",
+          "char": "误",
           "freq": "26",
           "valid": true,
           "rare": false
@@ -17734,7 +17734,7 @@
         {
           "full": "xí",
           "num": "xi2",
-          "char": "习",
+          "char": "席",
           "freq": "13",
           "valid": true,
           "rare": false
@@ -17742,7 +17742,7 @@
         {
           "full": "xǐ",
           "num": "xi3",
-          "char": "徙",
+          "char": "洗",
           "freq": "16",
           "valid": true,
           "rare": false
@@ -17750,7 +17750,7 @@
         {
           "full": "xì",
           "num": "xi4",
-          "char": "细",
+          "char": "系",
           "freq": "19",
           "valid": true,
           "rare": false
@@ -17776,7 +17776,7 @@
         {
           "full": "xiā",
           "num": "xia1",
-          "char": "瞎",
+          "char": "虾",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -17834,7 +17834,7 @@
         {
           "full": "xián",
           "num": "xian2",
-          "char": "闲",
+          "char": "咸",
           "freq": "17",
           "valid": true,
           "rare": false
@@ -17850,7 +17850,7 @@
         {
           "full": "xiàn",
           "num": "xian4",
-          "char": "县",
+          "char": "线",
           "freq": "19",
           "valid": true,
           "rare": false
@@ -17892,7 +17892,7 @@
         {
           "full": "xiǎng",
           "num": "xiang3",
-          "char": "享",
+          "char": "想",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -17926,7 +17926,7 @@
         {
           "full": "xiāo",
           "num": "xiao1",
-          "char": "消",
+          "char": "削",
           "freq": "25",
           "valid": true,
           "rare": false
@@ -17950,7 +17950,7 @@
         {
           "full": "xiào",
           "num": "xiao4",
-          "char": "孝",
+          "char": "笑",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -17984,7 +17984,7 @@
         {
           "full": "xié",
           "num": "xie2",
-          "char": "协",
+          "char": "鞋",
           "freq": "18",
           "valid": true,
           "rare": false
@@ -18026,7 +18026,7 @@
         {
           "full": "xīn",
           "num": "xin1",
-          "char": "心",
+          "char": "新",
           "freq": "16",
           "valid": true,
           "rare": false
@@ -18076,7 +18076,7 @@
         {
           "full": "xīng",
           "num": "xing1",
-          "char": "星",
+          "char": "腥",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -18084,7 +18084,7 @@
         {
           "full": "xíng",
           "num": "xing2",
-          "char": "刑",
+          "char": "行",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -18100,7 +18100,7 @@
         {
           "full": "xìng",
           "num": "xing4",
-          "char": "杏",
+          "char": "姓",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -18126,7 +18126,7 @@
         {
           "full": "xiōng",
           "num": "xiong1",
-          "char": "兄",
+          "char": "凶",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -18134,7 +18134,7 @@
         {
           "full": "xióng",
           "num": "xiong2",
-          "char": "雄",
+          "char": "熊",
           "freq": "2",
           "valid": true,
           "rare": false
@@ -18176,7 +18176,7 @@
         {
           "full": "xiū",
           "num": "xiu1",
-          "char": "休",
+          "char": "修",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -18200,7 +18200,7 @@
         {
           "full": "xiù",
           "num": "xiu4",
-          "char": "秀",
+          "char": "绣",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -18226,7 +18226,7 @@
         {
           "full": "xū",
           "num": "xu1",
-          "char": "需",
+          "char": "须",
           "freq": "20",
           "valid": true,
           "rare": false
@@ -18250,7 +18250,7 @@
         {
           "full": "xù",
           "num": "xu4",
-          "char": "旭",
+          "char": "序",
           "freq": "23",
           "valid": true,
           "rare": false
@@ -18284,7 +18284,7 @@
         {
           "full": "xuán",
           "num": "xuan2",
-          "char": "玄",
+          "char": "悬",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -18334,7 +18334,7 @@
         {
           "full": "xué",
           "num": "xue2",
-          "char": "穴",
+          "char": "学",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -18376,7 +18376,7 @@
         {
           "full": "xūn",
           "num": "xun1",
-          "char": "勋",
+          "char": "熏",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -18384,7 +18384,7 @@
         {
           "full": "xún",
           "num": "xun2",
-          "char": "旬",
+          "char": "寻",
           "freq": "20",
           "valid": true,
           "rare": false
@@ -18426,7 +18426,7 @@
         {
           "full": "yā",
           "num": "ya1",
-          "char": "丫",
+          "char": "压",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -18476,7 +18476,7 @@
         {
           "full": "yān",
           "num": "yan1",
-          "char": "焉",
+          "char": "烟",
           "freq": "17",
           "valid": true,
           "rare": false
@@ -18484,7 +18484,7 @@
         {
           "full": "yán",
           "num": "yan2",
-          "char": "延",
+          "char": "严",
           "freq": "21",
           "valid": true,
           "rare": false
@@ -18492,7 +18492,7 @@
         {
           "full": "yǎn",
           "num": "yan3",
-          "char": "衍",
+          "char": "眼",
           "freq": "29",
           "valid": true,
           "rare": false
@@ -18500,7 +18500,7 @@
         {
           "full": "yàn",
           "num": "yan4",
-          "char": "厌",
+          "char": "咽",
           "freq": "28",
           "valid": true,
           "rare": false
@@ -18534,7 +18534,7 @@
         {
           "full": "yáng",
           "num": "yang2",
-          "char": "扬",
+          "char": "羊",
           "freq": "16",
           "valid": true,
           "rare": false
@@ -18542,7 +18542,7 @@
         {
           "full": "yǎng",
           "num": "yang3",
-          "char": "仰",
+          "char": "养",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -18584,7 +18584,7 @@
         {
           "full": "yáo",
           "num": "yao2",
-          "char": "尧",
+          "char": "摇",
           "freq": "22",
           "valid": true,
           "rare": false
@@ -18600,7 +18600,7 @@
         {
           "full": "yào",
           "num": "yao4",
-          "char": "药",
+          "char": "要",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -18650,7 +18650,7 @@
         {
           "full": "yè",
           "num": "ye4",
-          "char": "业",
+          "char": "页",
           "freq": "16",
           "valid": true,
           "rare": false
@@ -18684,7 +18684,7 @@
         {
           "full": "yí",
           "num": "yi2",
-          "char": "仪",
+          "char": "移",
           "freq": "33",
           "valid": true,
           "rare": false
@@ -18692,7 +18692,7 @@
         {
           "full": "yǐ",
           "num": "yi3",
-          "char": "乙",
+          "char": "已",
           "freq": "21",
           "valid": true,
           "rare": false
@@ -18726,7 +18726,7 @@
         {
           "full": "yīn",
           "num": "yin1",
-          "char": "音",
+          "char": "阴",
           "freq": "22",
           "valid": true,
           "rare": false
@@ -18734,7 +18734,7 @@
         {
           "full": "yín",
           "num": "yin2",
-          "char": "吟",
+          "char": "银",
           "freq": "18",
           "valid": true,
           "rare": false
@@ -18776,7 +18776,7 @@
         {
           "full": "yīng",
           "num": "ying1",
-          "char": "英",
+          "char": "应",
           "freq": "20",
           "valid": true,
           "rare": false
@@ -18784,7 +18784,7 @@
         {
           "full": "yíng",
           "num": "ying2",
-          "char": "迎",
+          "char": "赢",
           "freq": "20",
           "valid": true,
           "rare": false
@@ -18800,7 +18800,7 @@
         {
           "full": "yìng",
           "num": "ying4",
-          "char": "映",
+          "char": "应",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -18842,7 +18842,7 @@
         {
           "full": "yǒng",
           "num": "yong3",
-          "char": "永",
+          "char": "涌",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -18884,7 +18884,7 @@
         {
           "full": "yóu",
           "num": "you2",
-          "char": "尤",
+          "char": "油",
           "freq": "24",
           "valid": true,
           "rare": false
@@ -18892,7 +18892,7 @@
         {
           "full": "yǒu",
           "num": "you3",
-          "char": "友",
+          "char": "有",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -18900,7 +18900,7 @@
         {
           "full": "yòu",
           "num": "you4",
-          "char": "又",
+          "char": "右",
           "freq": "15",
           "valid": true,
           "rare": false
@@ -18934,7 +18934,7 @@
         {
           "full": "yú",
           "num": "yu2",
-          "char": "于",
+          "char": "鱼",
           "freq": "48",
           "valid": true,
           "rare": false
@@ -18942,7 +18942,7 @@
         {
           "full": "yǔ",
           "num": "yu3",
-          "char": "屿",
+          "char": "雨",
           "freq": "22",
           "valid": true,
           "rare": false
@@ -18976,7 +18976,7 @@
         {
           "full": "yuān",
           "num": "yuan1",
-          "char": "渊",
+          "char": "冤",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -19000,7 +19000,7 @@
         {
           "full": "yuàn",
           "num": "yuan4",
-          "char": "苑",
+          "char": "院",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -19026,7 +19026,7 @@
         {
           "full": "yuē",
           "num": "yue1",
-          "char": "曰",
+          "char": "约",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -19100,7 +19100,7 @@
         {
           "full": "yùn",
           "num": "yun4",
-          "char": "孕",
+          "char": "运",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -19176,7 +19176,7 @@
         {
           "full": "zāi",
           "num": "zai1",
-          "char": "栽",
+          "char": "灾",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -19242,7 +19242,7 @@
         {
           "full": "zǎn",
           "num": "zan3",
-          "char": "昝",
+          "char": "攒",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -19250,7 +19250,7 @@
         {
           "full": "zàn",
           "num": "zan4",
-          "char": "赞",
+          "char": "暂",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -19276,7 +19276,7 @@
         {
           "full": "zāng",
           "num": "zang1",
-          "char": "赃",
+          "char": "脏",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -19326,7 +19326,7 @@
         {
           "full": "zāo",
           "num": "zao1",
-          "char": "遭",
+          "char": "糟",
           "freq": "2",
           "valid": true,
           "rare": false
@@ -19350,7 +19350,7 @@
         {
           "full": "zào",
           "num": "zao4",
-          "char": "皂",
+          "char": "造",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -19576,7 +19576,7 @@
         {
           "full": "zhā",
           "num": "zha1",
-          "char": "渣",
+          "char": "扎",
           "freq": "13",
           "valid": true,
           "rare": false
@@ -19600,7 +19600,7 @@
         {
           "full": "zhà",
           "num": "zha4",
-          "char": "乍",
+          "char": "炸",
           "freq": "16",
           "valid": true,
           "rare": false
@@ -19700,7 +19700,7 @@
         {
           "full": "zhàn",
           "num": "zhan4",
-          "char": "栈",
+          "char": "站",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -19726,7 +19726,7 @@
         {
           "full": "zhāng",
           "num": "zhang1",
-          "char": "章",
+          "char": "张",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -19742,7 +19742,7 @@
         {
           "full": "zhǎng",
           "num": "zhang3",
-          "char": "掌",
+          "char": "涨",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -19750,7 +19750,7 @@
         {
           "full": "zhàng",
           "num": "zhang4",
-          "char": "丈",
+          "char": "账",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -19800,7 +19800,7 @@
         {
           "full": "zhào",
           "num": "zhao4",
-          "char": "兆",
+          "char": "照",
           "freq": "12",
           "valid": true,
           "rare": false
@@ -19834,7 +19834,7 @@
         {
           "full": "zhé",
           "num": "zhe2",
-          "char": "哲",
+          "char": "折",
           "freq": "13",
           "valid": true,
           "rare": false
@@ -19850,7 +19850,7 @@
         {
           "full": "zhè",
           "num": "zhe4",
-          "char": "浙",
+          "char": "这",
           "freq": "7",
           "valid": true,
           "rare": false
@@ -19926,7 +19926,7 @@
         {
           "full": "zhēn",
           "num": "zhen1",
-          "char": "针",
+          "char": "真",
           "freq": "24",
           "valid": true,
           "rare": false
@@ -19934,7 +19934,7 @@
         {
           "full": "zhén",
           "num": "zhen2",
-          "char": "𠵧",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -19976,7 +19976,7 @@
         {
           "full": "zhēng",
           "num": "zheng1",
-          "char": "征",
+          "char": "争",
           "freq": "17",
           "valid": true,
           "rare": false
@@ -19992,7 +19992,7 @@
         {
           "full": "zhěng",
           "num": "zheng3",
-          "char": "拯",
+          "char": "整",
           "freq": "2",
           "valid": true,
           "rare": false
@@ -20000,7 +20000,7 @@
         {
           "full": "zhèng",
           "num": "zheng4",
-          "char": "证",
+          "char": "正",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -20026,7 +20026,7 @@
         {
           "full": "zhī",
           "num": "zhi1",
-          "char": "之",
+          "char": "支",
           "freq": "24",
           "valid": true,
           "rare": false
@@ -20034,7 +20034,7 @@
         {
           "full": "zhí",
           "num": "zhi2",
-          "char": "执",
+          "char": "直",
           "freq": "14",
           "valid": true,
           "rare": false
@@ -20042,7 +20042,7 @@
         {
           "full": "zhǐ",
           "num": "zhi3",
-          "char": "止",
+          "char": "只",
           "freq": "18",
           "valid": true,
           "rare": false
@@ -20050,7 +20050,7 @@
         {
           "full": "zhì",
           "num": "zhi4",
-          "char": "至",
+          "char": "治",
           "freq": "54",
           "valid": true,
           "rare": false
@@ -20076,7 +20076,7 @@
         {
           "full": "zhōng",
           "num": "zhong1",
-          "char": "忠",
+          "char": "中",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -20092,7 +20092,7 @@
         {
           "full": "zhǒng",
           "num": "zhong3",
-          "char": "肿",
+          "char": "种",
           "freq": "5",
           "valid": true,
           "rare": false
@@ -20100,7 +20100,7 @@
         {
           "full": "zhòng",
           "num": "zhong4",
-          "char": "仲",
+          "char": "重",
           "freq": "8",
           "valid": true,
           "rare": false
@@ -20126,7 +20126,7 @@
         {
           "full": "zhōu",
           "num": "zhou1",
-          "char": "州",
+          "char": "周",
           "freq": "16",
           "valid": true,
           "rare": false
@@ -20150,7 +20150,7 @@
         {
           "full": "zhòu",
           "num": "zhou4",
-          "char": "咒",
+          "char": "皱",
           "freq": "19",
           "valid": true,
           "rare": false
@@ -20176,7 +20176,7 @@
         {
           "full": "zhū",
           "num": "zhu1",
-          "char": "朱",
+          "char": "猪",
           "freq": "15",
           "valid": true,
           "rare": false
@@ -20192,7 +20192,7 @@
         {
           "full": "zhǔ",
           "num": "zhu3",
-          "char": "主",
+          "char": "煮",
           "freq": "11",
           "valid": true,
           "rare": false
@@ -20200,7 +20200,7 @@
         {
           "full": "zhù",
           "num": "zhu4",
-          "char": "助",
+          "char": "住",
           "freq": "22",
           "valid": true,
           "rare": false
@@ -20326,7 +20326,7 @@
         {
           "full": "zhuān",
           "num": "zhuan1",
-          "char": "专",
+          "char": "砖",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -20350,7 +20350,7 @@
         {
           "full": "zhuàn",
           "num": "zhuan4",
-          "char": "撰",
+          "char": "转",
           "freq": "10",
           "valid": true,
           "rare": false
@@ -20376,7 +20376,7 @@
         {
           "full": "zhuāng",
           "num": "zhuang1",
-          "char": "庄",
+          "char": "装",
           "freq": "4",
           "valid": true,
           "rare": false
@@ -20400,7 +20400,7 @@
         {
           "full": "zhuàng",
           "num": "zhuang4",
-          "char": "壮",
+          "char": "撞",
           "freq": "6",
           "valid": true,
           "rare": false
@@ -20550,7 +20550,7 @@
         {
           "full": "zhuò",
           "num": "zhuo4",
-          "char": "𤓦",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -20576,7 +20576,7 @@
         {
           "full": "zī",
           "num": "zi1",
-          "char": "资",
+          "char": "兹",
           "freq": "29",
           "valid": true,
           "rare": false
@@ -20584,7 +20584,7 @@
         {
           "full": "zí",
           "num": "zi2",
-          "char": "𩬳",
+          "char": "",
           "freq": "",
           "valid": true,
           "rare": true
@@ -20592,7 +20592,7 @@
         {
           "full": "zǐ",
           "num": "zi3",
-          "char": "子",
+          "char": "紫",
           "freq": "15",
           "valid": true,
           "rare": false
@@ -20600,7 +20600,7 @@
         {
           "full": "zì",
           "num": "zi4",
-          "char": "自",
+          "char": "字",
           "freq": "9",
           "valid": true,
           "rare": false
@@ -20742,7 +20742,7 @@
         {
           "full": "zǔ",
           "num": "zu3",
-          "char": "阻",
+          "char": "组",
           "freq": "6",
           "valid": true,
           "rare": false

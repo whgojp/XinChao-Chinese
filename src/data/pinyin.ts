@@ -8,6 +8,7 @@ export type SoundItem = {
   vietnameseHint: string;
   englishHint: string;
   speakText: string;
+  audioKey?: string;
 };
 
 export type SyllableItem = {
@@ -44,39 +45,30 @@ export const initials: SoundItem[] = [
 ];
 
 export const finals: SoundItem[] = [
-  { id: "a", label: "a", group: "Simple", sample: "他", samplePinyin: "tā", meaning: "he", vietnameseHint: "Miệng mở rộng, âm a rõ.", englishHint: "Open 'ah'.", speakText: "他" },
-  { id: "o", label: "o", group: "Simple", sample: "我", samplePinyin: "wǒ", meaning: "I / me", vietnameseHint: "Môi tròn.", englishHint: "Rounded 'uo' sound.", speakText: "我" },
+  { id: "a", label: "a", group: "Simple", sample: "啊", samplePinyin: "ā", meaning: "he", vietnameseHint: "Miệng mở rộng, âm a rõ.", englishHint: "Open 'ah'.", speakText: "啊" },
+  { id: "o", label: "o", group: "Simple", sample: "喔", samplePinyin: "ō", meaning: "I / me", vietnameseHint: "Môi tròn.", englishHint: "Rounded 'o'.", speakText: "喔" },
   { id: "e", label: "e", group: "Simple", sample: "饿", samplePinyin: "è", meaning: "hungry", vietnameseHint: "Âm e sâu, không giống e tiếng Anh.", englishHint: "A back vowel, like 'uh' but firmer.", speakText: "饿" },
-  { id: "i", label: "i", group: "Simple", sample: "你", samplePinyin: "nǐ", meaning: "you", vietnameseHint: "Gần i.", englishHint: "Like 'ee'.", speakText: "你" },
-  { id: "u", label: "u", group: "Simple", sample: "不", samplePinyin: "bù", meaning: "not", vietnameseHint: "Gần u.", englishHint: "Like 'oo'.", speakText: "不" },
-  { id: "ü", label: "ü", group: "Simple", sample: "女", samplePinyin: "nǚ", meaning: "woman", vietnameseHint: "Miệng tròn như u, lưỡi như i.", englishHint: "Say 'ee' with rounded lips.", speakText: "女" },
+  { id: "i", label: "i", group: "Simple", sample: "衣", samplePinyin: "yī", meaning: "you", vietnameseHint: "Gần i.", englishHint: "Like 'ee'.", speakText: "衣" },
+  { id: "u", label: "u", group: "Simple", sample: "乌", samplePinyin: "wū", meaning: "not", vietnameseHint: "Gần u.", englishHint: "Like 'oo'.", speakText: "乌" },
+  { id: "ü", label: "ü", group: "Simple", sample: "迂", samplePinyin: "yū", meaning: "woman", vietnameseHint: "Miệng tròn như u, lưỡi như i.", englishHint: "Say 'ee' with rounded lips.", speakText: "迂" },
   { id: "ai", label: "ai", group: "Compound", sample: "爱", samplePinyin: "ài", meaning: "love", vietnameseHint: "a + i, kéo mượt.", englishHint: "Like 'eye'.", speakText: "爱" },
   { id: "ei", label: "ei", group: "Compound", sample: "美", samplePinyin: "měi", meaning: "beautiful", vietnameseHint: "e + i.", englishHint: "Like 'ay'.", speakText: "美" },
+  { id: "ui", label: "ui", group: "Compound", sample: "会", samplePinyin: "huì", meaning: "can / will", vietnameseHint: "Viết ui, nghe gần uei.", englishHint: "Written ui, pronounced like uei.", speakText: "会" },
   { id: "ao", label: "ao", group: "Compound", sample: "好", samplePinyin: "hǎo", meaning: "good", vietnameseHint: "a + o.", englishHint: "Like 'ow' in how.", speakText: "好" },
   { id: "ou", label: "ou", group: "Compound", sample: "有", samplePinyin: "yǒu", meaning: "have", vietnameseHint: "o + u.", englishHint: "Like 'oh'.", speakText: "有" },
-  { id: "an", label: "an", group: "Nasal", sample: "看", samplePinyin: "kàn", meaning: "look", vietnameseHint: "Kết thúc bằng n.", englishHint: "Like 'ahn'.", speakText: "看" },
-  { id: "en", label: "en", group: "Nasal", sample: "很", samplePinyin: "hěn", meaning: "very", vietnameseHint: "Kết thúc bằng n.", englishHint: "Like 'un' in fun.", speakText: "很" },
-  { id: "ang", label: "ang", group: "Nasal", sample: "忙", samplePinyin: "máng", meaning: "busy", vietnameseHint: "Âm mũi sau -ng.", englishHint: "Open 'ah' plus back nasal.", speakText: "忙" },
-  { id: "eng", label: "eng", group: "Nasal", sample: "冷", samplePinyin: "lěng", meaning: "cold", vietnameseHint: "Âm mũi sau -ng.", englishHint: "Back nasal ending.", speakText: "冷" },
-  { id: "ong", label: "ong", group: "Nasal", sample: "中", samplePinyin: "zhōng", meaning: "China / middle", vietnameseHint: "Môi tròn, kết thúc -ng.", englishHint: "Rounded vowel plus back nasal.", speakText: "中" },
-  { id: "ia", label: "ia", group: "With i", sample: "家", samplePinyin: "jiā", meaning: "home", vietnameseHint: "i + a.", englishHint: "Like 'yah'.", speakText: "家" },
-  { id: "ie", label: "ie", group: "With i", sample: "谢", samplePinyin: "xiè", meaning: "thanks", vietnameseHint: "i + e nhẹ.", englishHint: "Like 'yeh'.", speakText: "谢" },
-  { id: "iao", label: "iao", group: "With i", sample: "小", samplePinyin: "xiǎo", meaning: "small", vietnameseHint: "i + ao.", englishHint: "Like 'yow'.", speakText: "小" },
-  { id: "iu", label: "iu", group: "With i", sample: "久", samplePinyin: "jiǔ", meaning: "long time", vietnameseHint: "Viết iu, nghe gần iou.", englishHint: "Written iu, pronounced like iou.", speakText: "久" },
-  { id: "ian", label: "ian", group: "With i", sample: "天", samplePinyin: "tiān", meaning: "day", vietnameseHint: "i + an, a nghe gần e.", englishHint: "Like 'yen' with a clear ending.", speakText: "天" },
-  { id: "in", label: "in", group: "With i", sample: "新", samplePinyin: "xīn", meaning: "new", vietnameseHint: "i + n.", englishHint: "Like 'een'.", speakText: "新" },
-  { id: "iang", label: "iang", group: "With i", sample: "想", samplePinyin: "xiǎng", meaning: "miss / think", vietnameseHint: "i + ang.", englishHint: "Like 'yahng'.", speakText: "想" },
-  { id: "ing", label: "ing", group: "With i", sample: "请", samplePinyin: "qǐng", meaning: "please", vietnameseHint: "i + ng.", englishHint: "Like 'eeng'.", speakText: "请" },
-  { id: "ua", label: "ua", group: "With u", sample: "花", samplePinyin: "huā", meaning: "flower", vietnameseHint: "u + a.", englishHint: "Like 'wah'.", speakText: "花" },
-  { id: "uo", label: "uo", group: "With u", sample: "说", samplePinyin: "shuō", meaning: "say", vietnameseHint: "u + o.", englishHint: "Like 'wo'.", speakText: "说" },
-  { id: "uai", label: "uai", group: "With u", sample: "快", samplePinyin: "kuài", meaning: "fast / happy", vietnameseHint: "u + ai.", englishHint: "Like 'why'.", speakText: "快" },
-  { id: "ui", label: "ui", group: "With u", sample: "会", samplePinyin: "huì", meaning: "can / will", vietnameseHint: "Viết ui, nghe gần uei.", englishHint: "Written ui, pronounced like uei.", speakText: "会" },
-  { id: "uan", label: "uan", group: "With u", sample: "玩", samplePinyin: "wán", meaning: "play", vietnameseHint: "u + an.", englishHint: "Like 'wan'.", speakText: "玩" },
+  { id: "iu", label: "iu", group: "Compound", sample: "久", samplePinyin: "jiǔ", meaning: "long time", vietnameseHint: "Viết iu, nghe gần iou.", englishHint: "Written iu, pronounced like iou.", speakText: "久" },
+  { id: "ie", label: "ie", group: "Compound", sample: "谢", samplePinyin: "xiè", meaning: "thanks", vietnameseHint: "i + e nhẹ.", englishHint: "Like 'yeh'.", speakText: "谢" },
+  { id: "üe", label: "üe", group: "Compound", sample: "月", samplePinyin: "yuè", meaning: "moon / month", vietnameseHint: "ü + e.", englishHint: "Rounded lips, then 'eh'.", speakText: "月" },
+  { id: "er", label: "er", group: "Compound", sample: "儿", samplePinyin: "ér", meaning: "person", vietnameseHint: "Âm cuốn lưỡi đặc biệt.", englishHint: "A special retroflex final.", speakText: "儿" },
+  { id: "an", label: "an", group: "Nasal", sample: "安", samplePinyin: "ān", meaning: "look", vietnameseHint: "Kết thúc bằng n.", englishHint: "Like 'ahn'.", speakText: "安" },
+  { id: "en", label: "en", group: "Nasal", sample: "恩", samplePinyin: "ēn", meaning: "very", vietnameseHint: "Kết thúc bằng n.", englishHint: "Like 'un' in fun.", speakText: "恩" },
+  { id: "in", label: "in", group: "With i", sample: "因", samplePinyin: "yīn", meaning: "new", vietnameseHint: "i + n.", englishHint: "Like 'een'.", speakText: "因" },
   { id: "un", label: "un", group: "With u", sample: "问", samplePinyin: "wèn", meaning: "ask", vietnameseHint: "Viết un, nghe gần uen.", englishHint: "Written un, pronounced like uen.", speakText: "问" },
-  { id: "uang", label: "uang", group: "With u", sample: "光", samplePinyin: "guāng", meaning: "light", vietnameseHint: "u + ang.", englishHint: "Like 'wahng'.", speakText: "光" },
-  { id: "üe", label: "üe", group: "With ü", sample: "月", samplePinyin: "yuè", meaning: "moon / month", vietnameseHint: "ü + e.", englishHint: "Rounded lips, then 'eh'.", speakText: "月" },
-  { id: "üan", label: "üan", group: "With ü", sample: "远", samplePinyin: "yuǎn", meaning: "far", vietnameseHint: "ü + an.", englishHint: "Rounded lips, then 'en'.", speakText: "远" },
   { id: "ün", label: "ün", group: "With ü", sample: "云", samplePinyin: "yún", meaning: "cloud", vietnameseHint: "ü + n.", englishHint: "Rounded 'ee' plus n.", speakText: "云" },
+  { id: "ang", label: "ang", group: "Nasal", sample: "昂", samplePinyin: "áng", meaning: "busy", vietnameseHint: "Âm mũi sau -ng.", englishHint: "Open 'ah' plus back nasal.", speakText: "昂" },
+  { id: "eng", label: "eng", group: "Nasal", sample: "亨", samplePinyin: "hēng", meaning: "cold", vietnameseHint: "Âm mũi sau -ng.", englishHint: "Back nasal ending.", speakText: "亨" },
+  { id: "ing", label: "ing", group: "With i", sample: "英", samplePinyin: "yīng", meaning: "please", vietnameseHint: "i + ng.", englishHint: "Like 'eeng'.", speakText: "英" },
+  { id: "ong", label: "ong", group: "Nasal", sample: "轰", samplePinyin: "hōng", meaning: "China / middle", vietnameseHint: "Môi tròn, kết thúc -ng.", englishHint: "Rounded vowel plus back nasal.", speakText: "轰" },
 ];
 
 export const toneSyllables: SyllableItem[] = [

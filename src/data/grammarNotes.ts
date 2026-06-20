@@ -1,0 +1,208 @@
+import { GrammarNote } from "../types/expression";
+
+export const grammarNotes: GrammarNote[] = [
+  {
+    id: "grammar-shi-sentence",
+    title: "是字句",
+    explanation: "用来说明身份、职业、国籍、关系或判断。",
+    structure: "A + 是 + B",
+    examples: [
+      { sentence: "我是学生。", pinyin: "Wǒ shì xuésheng.", translation: "I am a student." },
+      { sentence: "这是我的朋友。", pinyin: "Zhè shì wǒ de péngyou.", translation: "This is my friend." },
+    ],
+    commonMistakes: [
+      { wrong: "我学生。", correct: "我是学生。", note: "说明身份时需要用 是。" },
+    ],
+    relatedPatternIds: ["pattern-wo-shi", "pattern-zhe-shi", "pattern-na-shi", "pattern-wo-jiao"],
+    relatedLessonIds: ["lesson-self-introduction", "lesson-meet-friends"],
+    level: "beginner",
+    status: "learning",
+  },
+  {
+    id: "grammar-you-sentence",
+    title: "有字句",
+    explanation: "用 有 表达拥有、存在或关系。",
+    structure: "A + 有 + B",
+    examples: [
+      { sentence: "我有一本书。", pinyin: "Wǒ yǒu yì běn shū.", translation: "I have a book." },
+      { sentence: "这里有咖啡。", pinyin: "Zhèlǐ yǒu kāfēi.", translation: "There is coffee here." },
+    ],
+    commonMistakes: [
+      { wrong: "我是一本书。", correct: "我有一本书。", note: "拥有东西不用 是，要用 有。" },
+    ],
+    relatedPatternIds: ["pattern-wo-you"],
+    relatedLessonIds: ["lesson-shopping", "lesson-meet-friends"],
+    level: "beginner",
+    status: "new",
+  },
+  {
+    id: "grammar-zai-sentence",
+    title: "在字句",
+    explanation: "用 在 说明人或事物所在的位置。",
+    structure: "A + 在 + 地点",
+    examples: [
+      { sentence: "我在学校。", pinyin: "Wǒ zài xuéxiào.", translation: "I am at school." },
+      { sentence: "车站在前面。", pinyin: "Chēzhàn zài qiánmiàn.", translation: "The station is ahead." },
+    ],
+    commonMistakes: [
+      { wrong: "我学校。", correct: "我在学校。", note: "表达位置时要加 在。" },
+    ],
+    relatedPatternIds: ["pattern-wo-zai", "pattern-wo-qu"],
+    relatedLessonIds: ["lesson-ask-country", "lesson-asking-directions", "lesson-taking-transport"],
+    level: "beginner",
+    status: "new",
+  },
+  {
+    id: "grammar-ma-question",
+    title: "吗问句",
+    explanation: "在陈述句末尾加 吗，构成是非问句。",
+    structure: "陈述句 + 吗？",
+    examples: [
+      { sentence: "你会说中文吗？", pinyin: "Nǐ huì shuō Zhōngwén ma?", translation: "Can you speak Chinese?" },
+      { sentence: "你要水吗？", pinyin: "Nǐ yào shuǐ ma?", translation: "Do you want water?" },
+    ],
+    commonMistakes: [
+      { wrong: "吗你会说中文？", correct: "你会说中文吗？", note: "吗 放在句末。" },
+    ],
+    relatedPatternIds: ["pattern-ni-hui-ma"],
+    relatedLessonIds: ["lesson-self-introduction", "lesson-ordering"],
+    level: "beginner",
+    status: "difficult",
+  },
+  {
+    id: "grammar-bu-negative",
+    title: "不的否定",
+    explanation: "不 放在动词或形容词前，表示否定。",
+    structure: "不 + 动词 / 形容词",
+    examples: [
+      { sentence: "我不去。", pinyin: "Wǒ bú qù.", translation: "I am not going." },
+      { sentence: "我不想要这个。", pinyin: "Wǒ bù xiǎng yào zhège.", translation: "I do not want this." },
+    ],
+    commonMistakes: [
+      { wrong: "我去不。", correct: "我不去。", note: "不 一般放在动词前。" },
+    ],
+    relatedPatternIds: ["pattern-wo-qu", "pattern-wo-xiang-yao"],
+    relatedLessonIds: ["lesson-ordering", "lesson-taking-transport"],
+    level: "beginner",
+    status: "new",
+  },
+  {
+    id: "grammar-hen-adjective",
+    title: "很 + 形容词",
+    explanation: "中文里形容词作谓语时，常用 很 连接主语和形容词。",
+    structure: "A + 很 + 形容词",
+    examples: [
+      { sentence: "我很好。", pinyin: "Wǒ hěn hǎo.", translation: "I am fine." },
+      { sentence: "中文很有意思。", pinyin: "Zhōngwén hěn yǒu yìsi.", translation: "Chinese is interesting." },
+    ],
+    commonMistakes: [
+      { wrong: "我好。", correct: "我很好。", note: "初学表达状态时常用 很。" },
+    ],
+    relatedPatternIds: [],
+    relatedLessonIds: ["lesson-greeting", "lesson-learning-chinese"],
+    level: "beginner",
+    status: "new",
+  },
+  {
+    id: "grammar-de-usage",
+    title: "的的用法",
+    explanation: "的 常用来连接所属关系或修饰关系。",
+    structure: "修饰语 + 的 + 名词",
+    examples: [
+      { sentence: "我的朋友。", pinyin: "Wǒ de péngyou.", translation: "My friend." },
+      { sentence: "你的书。", pinyin: "Nǐ de shū.", translation: "Your book." },
+    ],
+    commonMistakes: [
+      { wrong: "我朋友", correct: "我的朋友", note: "初学时表达所属关系可以先用 的。" },
+    ],
+    relatedPatternIds: ["pattern-zhe-shi", "pattern-na-shi"],
+    relatedLessonIds: ["lesson-meet-friends"],
+    level: "beginner",
+    status: "new",
+  },
+  {
+    id: "grammar-zhe-na-na",
+    title: "这 / 那 / 哪",
+    explanation: "这 指近处，那 指远处，哪 用来提问。",
+    structure: "这 / 那 / 哪 + 名词",
+    examples: [
+      { sentence: "这是咖啡。", pinyin: "Zhè shì kāfēi.", translation: "This is coffee." },
+      { sentence: "你去哪儿？", pinyin: "Nǐ qù nǎr?", translation: "Where are you going?" },
+    ],
+    commonMistakes: [
+      { wrong: "哪是咖啡。", correct: "这是咖啡。", note: "哪 是疑问词，不用来指普通近处物品。" },
+    ],
+    relatedPatternIds: ["pattern-zhe-shi", "pattern-na-shi", "pattern-duoshao-qian"],
+    relatedLessonIds: ["lesson-shopping", "lesson-asking-directions"],
+    level: "beginner",
+    status: "new",
+  },
+  {
+    id: "grammar-measure-words",
+    title: "数量词",
+    explanation: "数字和名词之间通常需要量词。",
+    structure: "数字 + 量词 + 名词",
+    examples: [
+      { sentence: "一杯咖啡。", pinyin: "Yì bēi kāfēi.", translation: "A cup of coffee." },
+      { sentence: "一本书。", pinyin: "Yì běn shū.", translation: "A book." },
+    ],
+    commonMistakes: [
+      { wrong: "一咖啡", correct: "一杯咖啡", note: "咖啡常用量词 杯。" },
+    ],
+    relatedPatternIds: ["pattern-duoshao-qian", "pattern-wo-you"],
+    relatedLessonIds: ["lesson-ordering", "lesson-shopping"],
+    level: "elementary",
+    status: "new",
+  },
+  {
+    id: "grammar-xiangyao",
+    title: "想要",
+    explanation: "想要 表达想得到某个东西，语气比 要 更完整。",
+    structure: "主语 + 想要 + 东西",
+    examples: [
+      { sentence: "我想要一杯水。", pinyin: "Wǒ xiǎng yào yì bēi shuǐ.", translation: "I would like a cup of water." },
+      { sentence: "你想要什么？", pinyin: "Nǐ xiǎng yào shénme?", translation: "What would you like?" },
+    ],
+    commonMistakes: [
+      { wrong: "我想一杯水。", correct: "我想要一杯水。", note: "表达想得到东西时用 想要。" },
+    ],
+    relatedPatternIds: ["pattern-wo-xiang-yao"],
+    relatedLessonIds: ["lesson-ordering", "lesson-shopping"],
+    level: "beginner",
+    status: "learning",
+  },
+  {
+    id: "grammar-hui-verb",
+    title: "会 + 动词",
+    explanation: "会 表示能力，也可以表示学会某项技能。",
+    structure: "主语 + 会 + 动词",
+    examples: [
+      { sentence: "我会说中文。", pinyin: "Wǒ huì shuō Zhōngwén.", translation: "I can speak Chinese." },
+      { sentence: "你会写汉字吗？", pinyin: "Nǐ huì xiě Hànzì ma?", translation: "Can you write Chinese characters?" },
+    ],
+    commonMistakes: [
+      { wrong: "我会中文。", correct: "我会说中文。", note: "会 后面通常接动词。" },
+    ],
+    relatedPatternIds: ["pattern-wo-hui", "pattern-ni-hui-ma"],
+    relatedLessonIds: ["lesson-self-introduction", "lesson-learning-chinese"],
+    level: "beginner",
+    status: "learning",
+  },
+  {
+    id: "grammar-xihuan-noun-verb",
+    title: "喜欢 + 名词 / 动词",
+    explanation: "喜欢 后面可以接名词，也可以接动词短语。",
+    structure: "主语 + 喜欢 + 名词 / 动词短语",
+    examples: [
+      { sentence: "我喜欢中文。", pinyin: "Wǒ xǐhuan Zhōngwén.", translation: "I like Chinese." },
+      { sentence: "我喜欢学习中文。", pinyin: "Wǒ xǐhuan xuéxí Zhōngwén.", translation: "I like studying Chinese." },
+    ],
+    commonMistakes: [
+      { wrong: "我喜欢会中文。", correct: "我喜欢学习中文。", note: "喜欢 后接自然的名词或动词短语。" },
+    ],
+    relatedPatternIds: ["pattern-wo-xihuan"],
+    relatedLessonIds: ["lesson-learning-chinese"],
+    level: "beginner",
+    status: "new",
+  },
+];

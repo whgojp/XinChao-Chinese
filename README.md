@@ -1,149 +1,100 @@
 # XinChao Chinese
 
-## Tiếng Việt
+[中文](README.zh-CN.md) | [Tiếng Việt](README.vi.md)
 
-XinChao Chinese là một công cụ học phát âm tiếng Trung dành cho người Việt. Ứng dụng tập trung vào pinyin, thanh mẫu, vận mẫu, âm dễ nhầm, bảng âm tiết và từ vựng HSK. Giao diện mặc định hiển thị tiếng Việt để người học bắt đầu nhanh hơn.
+XinChao Chinese is an entry-level Mandarin learning app for pronunciation, characters, expression, and review. It is designed as a practical study workspace rather than a content-only reference page.
 
-### Tính năng chính
+## Learning Paths
 
-- Bảng pinyin tương tác với thanh mẫu, vận mẫu và âm tiết đầy đủ.
-- Âm thanh MP3 cục bộ cho thanh mẫu, vận mẫu và hơn 1.700 âm tiết pinyin.
-- Luyện âm dễ nhầm cho người Việt, ví dụ `b / p`, `zh / ch / sh / r`, `z / c / s`.
-- Từ điển HSK mới với 11.091 mục từ, bộ lọc theo cấp độ, loại từ và tìm kiếm.
-- Phân trang trong từ điển HSK để xem đầy đủ từng cấp.
-- Theo dõi trạng thái học: mới, đang học, dễ nhầm và đã nắm vững.
-- Hỗ trợ ba ngôn ngữ giao diện: Tiếng Việt, 中文, English.
-- Có thể chạy bằng Vite hoặc triển khai bằng Docker + nginx.
+**Pronunciation**
 
-### Chạy trên máy local
+- Basic pinyin sounds
+- Pinyin combinations
+- Confusing-sound training
 
-```bash
-npm install
-npm run dev
-```
+**Characters**
 
-Mở địa chỉ Vite hiển thị trong terminal, thường là:
+- Character basics
+- Stroke-order practice
+- Character word-building
 
-```text
-http://localhost:5175/
-```
+**Expression**
 
-### Build production
+- Sentence patterns
+- High-frequency vocabulary
+- Short phrases and lessons
 
-```bash
-npm run build
-```
+**Review**
 
-### Triển khai bằng Docker
+- Mistake book
+- Learning progress
 
-```bash
-docker compose up -d --build
-```
+## Features
 
-Mặc định container expose website tại:
+- Interactive pinyin alphabet for 23 initials and 24 finals.
+- Full pinyin combination table with 418 valid Mandarin syllables.
+- Local pronunciation audio matched from open-source pinyin audio resources.
+- Confusing-sound training with minimal-pair drills, listening UI, shadowing UI, and learning status controls.
+- HSK dictionary data split by level for fast loading and complete browsing.
+- Character learning with pinyin, meanings, example words, and stroke-order practice.
+- Expression modules for sentence patterns, grammar notes, and scenario lessons.
+- Local progress tracking with `new`, `learning`, `difficult`, and `mastered` states.
+- Docker + nginx production deployment.
 
-```text
-http://localhost:8080/
-```
+## MVP Scope
 
-### Nguồn âm thanh
+- No user account system yet.
+- No backend or cloud sync yet.
+- Learning status is stored in browser `localStorage`.
+- Listening and shadowing panels currently provide training flow UI; speech recognition/scoring can be added later.
+- HSK dictionary JSON files are kept outside the JS bundle under `public/data/hsk-dictionary`.
 
-Âm thanh pinyin được đối chiếu và bổ sung từ dự án mã nguồn mở:
+## Tech Stack
 
-- https://github.com/zispace/hanyu-pinyin-audio
+- React
+- TypeScript
+- Vite
+- Hanzi Writer
+- nginx
+- Docker
 
----
-
-## 中文
-
-XinChao Chinese 是一个面向越南语学习者的中文发音入门工具。项目围绕拼音、声母、韵母、易混音、音节表和 HSK 词汇学习设计，默认首页语言为越南语。
-
-### 功能
-
-- 交互式拼音表，覆盖声母、韵母和拼音组合。
-- 本地 MP3 发音资源，包含声母、韵母和 1,700+ 拼音音节。
-- 针对越南语学习者的易混音训练。
-- 新版 HSK 字典，共 11,091 个词条，支持等级、单字/词语和搜索筛选。
-- HSK 字典支持分页，能够完整浏览每个等级。
-- 学习状态标记：新内容、学习中、易错、已掌握。
-- 支持越南语、中文、英文三种界面语言。
-- 支持本地 Vite 开发和 Docker + nginx 部署。
-
-### 本地运行
+## Run Locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-### 生产构建
+Default local dev URL:
+
+```text
+http://localhost:5174/
+```
+
+## Build
 
 ```bash
 npm run build
 ```
 
-### Docker 部署
+## Docker Deployment
 
 ```bash
 docker compose up -d --build
 ```
 
-默认访问地址：
+Default Docker URL:
 
 ```text
 http://localhost:8080/
 ```
 
-### 音频来源
+## Audio Credits
 
-拼音音频参考并整合自开源项目：
-
-- https://github.com/zispace/hanyu-pinyin-audio
-
----
-
-## English
-
-XinChao Chinese is a Mandarin pronunciation learning tool built for Vietnamese speakers. It focuses on pinyin, initials, finals, confusing sounds, syllable practice, and HSK vocabulary. The default interface language is Vietnamese.
-
-### Features
-
-- Interactive pinyin workspace for initials, finals, and syllable combinations.
-- Local MP3 audio for initials, finals, and 1,700+ pinyin syllables.
-- Confusing-sound practice tailored to Vietnamese learners.
-- New HSK dictionary with 11,091 entries, level filters, entry-type filters, and search.
-- Paginated HSK dictionary browsing so every level can be fully explored.
-- Learning status tracking: new, learning, difficult, and mastered.
-- Three interface languages: Vietnamese, Chinese, and English.
-- Vite development workflow and Docker + nginx production deployment.
-
-### Run Locally
-
-```bash
-npm install
-npm run dev
-```
-
-### Production Build
-
-```bash
-npm run build
-```
-
-### Docker Deployment
-
-```bash
-docker compose up -d --build
-```
-
-Default local Docker URL:
-
-```text
-http://localhost:8080/
-```
-
-### Audio Credits
-
-Pinyin audio assets were matched and supplemented from the open-source project:
+Pinyin audio assets were matched and supplemented from:
 
 - https://github.com/zispace/hanyu-pinyin-audio
+
+## License
+
+This project currently does not declare a license. Add one before redistributing or accepting external contributions.

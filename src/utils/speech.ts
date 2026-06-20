@@ -73,11 +73,14 @@ function audioKeyVariants(key: string) {
 
 function candidatesFor(kind: AudioKind, audioKey: string, allowFinalFallback: boolean) {
   if (kind === "initial") return [`/audio/initials/${audioKey}.mp3`];
-  if (kind === "final") return [`/audio/finals/${audioKey}.mp3`];
+  if (kind === "final") return [`/audio/finals/${audioKey}.mp3`, `/audio/finals/${audioKey}.wav`];
 
   const candidates = audioKeyVariants(audioKey).map((key) => `/audio/syllables/${key}.mp3`);
   if (allowFinalFallback) {
-    candidates.push(...audioKeyVariants(audioKey.replace(/[1-5]$/, "")).map((key) => `/audio/finals/${key.replace(/[1-5]$/, "")}.mp3`));
+    candidates.push(...audioKeyVariants(audioKey.replace(/[1-5]$/, "")).flatMap((key) => {
+      const finalKey = key.replace(/[1-5]$/, "");
+      return [`/audio/finals/${finalKey}.mp3`, `/audio/finals/${finalKey}.wav`];
+    }));
   }
   return [...new Set(candidates)];
 }

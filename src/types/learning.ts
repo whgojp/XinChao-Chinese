@@ -1,5 +1,32 @@
 export type LearningStatus = "new" | "learning" | "mastered" | "difficult";
 
+export type ReviewRating = "again" | "hard" | "good" | "easy";
+
+export type ReviewCardState = {
+  due: string;
+  stability: number;
+  difficulty: number;
+  elapsed_days: number;
+  scheduled_days: number;
+  learning_steps: number;
+  reps: number;
+  lapses: number;
+  state: number;
+  last_review?: string;
+};
+
+export type LearningRecord = {
+  status: LearningStatus;
+  firstSeenAt: string;
+  updatedAt: string;
+  reviewCount: number;
+  mistakeCount: number;
+  lastReviewedAt?: string;
+  nextReviewAt?: string;
+  lastRating?: ReviewRating;
+  fsrsCard?: ReviewCardState;
+};
+
 export type LearningPriority = "P0" | "P1" | "P2" | "P3";
 
 export type ToneVariant = {
@@ -20,19 +47,6 @@ export type PinyinItem = {
   commonMistake: string;
   confusedWith?: string;
   practiceWords: string[];
-  status: LearningStatus;
-};
-
-export type ConfusingSoundGroup = {
-  id: string;
-  title: string;
-  chineseExplanation: string;
-  vietnameseExplanation: string;
-  commonMistake: string;
-  difference: string;
-  examples: string[];
-  minimalPairs: string[];
-  priority: LearningPriority;
   status: LearningStatus;
 };
 
@@ -84,39 +98,6 @@ export type HskDictionaryEntry = {
   order: number;
   type: DictionaryEntryType;
   symbolTags: DictionarySymbolTag[];
-  priority: LearningPriority;
-  status: LearningStatus;
-};
-
-export type GrammarPattern = {
-  id: string;
-  title: string;
-  template: string;
-  chineseExplanation: string;
-  vietnameseExplanation: string;
-  examples: Array<{
-    zh: string;
-    pinyin: string;
-    vi: string;
-  }>;
-  substitutions: string[];
-  priority: LearningPriority;
-  status: LearningStatus;
-};
-
-export type LessonItem = {
-  id: string;
-  title: string;
-  topic: string;
-  scene: string;
-  dialogue: Array<{
-    speaker: string;
-    zh: string;
-    pinyin: string;
-    vi: string;
-  }>;
-  vocabulary: string[];
-  grammarPoints: string[];
   priority: LearningPriority;
   status: LearningStatus;
 };
