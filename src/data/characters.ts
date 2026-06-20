@@ -1,0 +1,17 @@
+import { CharacterItem } from "../types/learning";
+
+export const characters: CharacterItem[] = [
+  { id: "wo", character: "我", pinyin: "wǒ", tone: "三声", chineseMeaning: "自己", vietnameseMeaning: "tôi / mình", englishMeaning: "I / me", examples: ["我是", "我们"], sentence: { zh: "我是越南人。", pinyin: "Wǒ shì Yuènán rén.", vi: "Tôi là người Việt Nam." }, priority: "P0", status: "learning" },
+  { id: "ni", character: "你", pinyin: "nǐ", tone: "三声", chineseMeaning: "对方", vietnameseMeaning: "bạn / anh / chị", englishMeaning: "you", examples: ["你好", "你会"], sentence: { zh: "你好吗？", pinyin: "Nǐ hǎo ma?", vi: "Bạn khỏe không?" }, priority: "P0", status: "learning" },
+  { id: "shi", character: "是", pinyin: "shì", tone: "四声", chineseMeaning: "表示判断", vietnameseMeaning: "là", englishMeaning: "to be", examples: ["我是", "这是"], sentence: { zh: "这是中文。", pinyin: "Zhè shì Zhōngwén.", vi: "Đây là tiếng Trung." }, priority: "P0", status: "learning" },
+  { id: "you", character: "有", pinyin: "yǒu", tone: "三声", chineseMeaning: "拥有", vietnameseMeaning: "có", englishMeaning: "have", examples: ["我有", "没有"], sentence: { zh: "我有朋友。", pinyin: "Wǒ yǒu péngyou.", vi: "Tôi có bạn." }, priority: "P0", status: "new" },
+  { id: "zai", character: "在", pinyin: "zài", tone: "四声", chineseMeaning: "位于", vietnameseMeaning: "ở / tại", englishMeaning: "at / in", examples: ["我在", "现在"], sentence: { zh: "我在中国。", pinyin: "Wǒ zài Zhōngguó.", vi: "Tôi ở Trung Quốc." }, priority: "P0", status: "new" },
+  { id: "bu", character: "不", pinyin: "bù", tone: "四声", chineseMeaning: "否定", vietnameseMeaning: "không", englishMeaning: "not", examples: ["不是", "不会"], sentence: { zh: "我不会说中文。", pinyin: "Wǒ bú huì shuō Zhōngwén.", vi: "Tôi không biết nói tiếng Trung." }, priority: "P0", status: "difficult" },
+  { id: "ma", character: "吗", pinyin: "ma", tone: "轻声", chineseMeaning: "疑问助词", vietnameseMeaning: "trợ từ nghi vấn", englishMeaning: "question particle", examples: ["好吗", "会吗"], sentence: { zh: "你会说中文吗？", pinyin: "Nǐ huì shuō Zhōngwén ma?", vi: "Bạn biết nói tiếng Trung không?" }, priority: "P0", status: "new" },
+  { id: "de", character: "的", pinyin: "de", tone: "轻声", chineseMeaning: "结构助词", vietnameseMeaning: "trợ từ sở hữu / kết cấu", englishMeaning: "particle", examples: ["我的", "你的"], sentence: { zh: "这是我的朋友。", pinyin: "Zhè shì wǒ de péngyou.", vi: "Đây là bạn của tôi." }, priority: "P0", status: "difficult" },
+  { id: "zhong", character: "中", pinyin: "zhōng", tone: "一声", chineseMeaning: "中间 / 中国", vietnameseMeaning: "Trung / giữa", englishMeaning: "middle / China", examples: ["中国", "中文"], sentence: { zh: "我学中文。", pinyin: "Wǒ xué Zhōngwén.", vi: "Tôi học tiếng Trung." }, priority: "P0", status: "difficult" },
+  { id: "yue", character: "越", pinyin: "yuè", tone: "四声", chineseMeaning: "越南", vietnameseMeaning: "Việt", englishMeaning: "Vietnam-related", examples: ["越南", "越南人"], sentence: { zh: "我是越南人。", pinyin: "Wǒ shì Yuènán rén.", vi: "Tôi là người Việt Nam." }, priority: "P1", status: "new" },
+  { id: "xue", character: "学", pinyin: "xué", tone: "二声", chineseMeaning: "学习", vietnameseMeaning: "học", englishMeaning: "study", examples: ["学习", "学生"], sentence: { zh: "我学习中文。", pinyin: "Wǒ xuéxí Zhōngwén.", vi: "Tôi học tiếng Trung." }, priority: "P0", status: "learning" },
+  { id: "hao", character: "好", pinyin: "hǎo", tone: "三声", chineseMeaning: "好 / 可以", vietnameseMeaning: "tốt / được", englishMeaning: "good", examples: ["你好", "很好"], sentence: { zh: "你好！", pinyin: "Nǐ hǎo!", vi: "Xin chào!" }, priority: "P0", status: "mastered" },
+];
+
