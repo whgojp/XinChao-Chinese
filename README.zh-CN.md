@@ -89,12 +89,6 @@ docker compose up -d --build
 http://localhost:8080/
 ```
 
-## 音频来源
-
-拼音音频参考并整合自：
-
-- https://github.com/zispace/hanyu-pinyin-audio
-
 ## License
 
 当前项目尚未声明许可证。如需公开分发或接受外部贡献，建议先补充 License。

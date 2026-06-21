@@ -1,5 +1,5 @@
 import { Volume2 } from "lucide-react";
-import { MinimalPair } from "../../types/pronunciation";
+import { localizedText, MinimalPair, PronunciationLang } from "../../types/pronunciation";
 
 function PairToken({ pinyin, word }: { pinyin?: string; word?: string }) {
   if (!pinyin) return null;
@@ -11,7 +11,7 @@ function PairToken({ pinyin, word }: { pinyin?: string; word?: string }) {
   );
 }
 
-export function MinimalPairList({ pairs, onPlayPair }: { pairs: MinimalPair[]; onPlayPair?: (pair: MinimalPair) => void }) {
+export function MinimalPairList({ pairs, lang, playLabel, onPlayPair }: { pairs: MinimalPair[]; lang: PronunciationLang; playLabel: string; onPlayPair?: (pair: MinimalPair) => void }) {
   return (
     <div className="minimal-pair-list">
       {pairs.map((pair) => (
@@ -21,10 +21,10 @@ export function MinimalPairList({ pairs, onPlayPair }: { pairs: MinimalPair[]; o
             {pair.middle && <PairToken pinyin={pair.middle} word={pair.middleWord} />}
             <PairToken pinyin={pair.right} word={pair.rightWord} />
           </div>
-          <button type="button" onClick={() => onPlayPair?.(pair)} aria-label={`播放 ${pair.left} ${pair.right}`}>
+          <button type="button" onClick={() => onPlayPair?.(pair)} aria-label={`${playLabel} ${pair.left} ${pair.right}`}>
             <Volume2 size={15} />
           </button>
-          {pair.note && <small className="pair-note">{pair.note}</small>}
+          {pair.note && <small className="pair-note">{localizedText(pair.note, lang)}</small>}
         </div>
       ))}
     </div>

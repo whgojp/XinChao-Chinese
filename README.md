@@ -48,6 +48,7 @@ XinChao Chinese is an entry-level Mandarin learning app for pronunciation, chara
 - Learning status is stored in browser `localStorage`.
 - Listening and shadowing panels currently provide training flow UI; speech recognition/scoring can be added later.
 - HSK dictionary JSON files are kept outside the JS bundle under `public/data/hsk-dictionary`.
+- HSK enrichment data is generated as a static subset under `public/data/hsk-enrichment`.
 
 ## Tech Stack
 
@@ -77,6 +78,18 @@ http://localhost:5174/
 npm run build
 ```
 
+## Data Enrichment
+
+The HSK detail panels can display extra fields generated from local static resources, including English definitions, stroke counts, radicals, structure, components, classifiers, and examples.
+
+Raw data files live in `data/raw`. The browser loads the generated HSK subset from `public/data/hsk-enrichment/index.json`, so the full dictionaries are not bundled into the JavaScript chunk.
+
+Regenerate the enrichment index after updating raw data:
+
+```bash
+npm run build:enrichment
+```
+
 ## Docker Deployment
 
 ```bash
@@ -88,12 +101,6 @@ Default Docker URL:
 ```text
 http://localhost:8080/
 ```
-
-## Audio Credits
-
-Pinyin audio assets were matched and supplemented from:
-
-- https://github.com/zispace/hanyu-pinyin-audio
 
 ## License
 

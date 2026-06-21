@@ -37,7 +37,7 @@ export function ScenarioLessonReader({
       </div>
       <div className="focus-list">
         <p><strong>场景</strong>{lesson.scenario}</p>
-        <p><strong>难度</strong>{lesson.level === "beginner" ? "零基础" : "初级"}</p>
+        <p><strong>等级</strong>{lesson.level === "beginner" ? "入门" : "初级"}</p>
       </div>
       <div className="dialogue-list">
         {lesson.dialogue.map((line, index) => (
@@ -51,7 +51,7 @@ export function ScenarioLessonReader({
       </div>
       <div className="compact-section">
         <div className="compact-section-title">
-          <strong>生词</strong>
+          <strong>重点词汇</strong>
           <span>{lesson.vocabulary.length}</span>
         </div>
         <div className="practice-list">

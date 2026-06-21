@@ -89,12 +89,6 @@ docker compose up -d --build
 http://localhost:8080/
 ```
 
-## Nguồn Âm Thanh
-
-Tài nguyên âm thanh pinyin được đối chiếu và bổ sung từ:
-
-- https://github.com/zispace/hanyu-pinyin-audio
-
 ## License
 
 Dự án hiện chưa khai báo giấy phép. Nên bổ sung License trước khi phân phối công khai hoặc nhận đóng góp bên ngoài.

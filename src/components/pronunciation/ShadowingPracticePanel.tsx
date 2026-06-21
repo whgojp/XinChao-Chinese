@@ -1,23 +1,25 @@
 import { CheckCircle2, Mic, RotateCcw, Volume2 } from "lucide-react";
 import { useState } from "react";
+import { pronunciationMessages } from "../../i18n/pronunciation";
+import { PronunciationLang } from "../../types/pronunciation";
 
 type ShadowingStep = "listen" | "speak" | "review" | "done";
 
-const stepLabels: Record<ShadowingStep, string> = {
-  listen: "听标准音",
-  speak: "跟读",
-  review: "再听一次",
-  done: "完成跟读",
-};
-
-export function ShadowingPracticePanel() {
+export function ShadowingPracticePanel({ lang }: { lang: PronunciationLang }) {
   const [step, setStep] = useState<ShadowingStep>("listen");
   const steps: ShadowingStep[] = ["listen", "speak", "review", "done"];
+  const t = pronunciationMessages[lang];
+  const stepLabels: Record<ShadowingStep, string> = {
+    listen: t.listenStep,
+    speak: t.speakStep,
+    review: t.reviewStep,
+    done: t.doneStep,
+  };
 
   return (
     <section className="training-panel">
       <div className="training-panel-head">
-        <strong>跟读练习</strong>
+        <strong>{t.shadowingPractice}</strong>
         <span>{stepLabels[step]}</span>
       </div>
       <div className="shadowing-steps">
@@ -28,12 +30,12 @@ export function ShadowingPracticePanel() {
         ))}
       </div>
       <div className="shadowing-actions">
-        <button type="button" onClick={() => setStep("listen")}><Volume2 size={15} />听标准音</button>
-        <button type="button" onClick={() => setStep("speak")}><Mic size={15} />开始跟读</button>
-        <button type="button" onClick={() => setStep("done")}><CheckCircle2 size={15} />完成跟读</button>
-        <button type="button" onClick={() => setStep("listen")}><RotateCcw size={15} />重来</button>
+        <button type="button" onClick={() => setStep("listen")}><Volume2 size={15} />{t.listenStep}</button>
+        <button type="button" onClick={() => setStep("speak")}><Mic size={15} />{t.startPractice}</button>
+        <button type="button" onClick={() => setStep("done")}><CheckCircle2 size={15} />{t.doneStep}</button>
+        <button type="button" onClick={() => setStep("listen")}><RotateCcw size={15} />{t.restart}</button>
       </div>
-      <p>当前版本保留跟读流程，不进行录音评分。</p>
+      <p>{t.shadowingReserved}</p>
     </section>
   );
 }

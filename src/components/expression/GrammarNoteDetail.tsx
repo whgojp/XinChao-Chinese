@@ -36,14 +36,14 @@ export function GrammarNoteDetail({
         <span className={`status-pill ${status === "difficult" ? "hard" : status}`}>{statusLabel}</span>
       </div>
       <div className="focus-list">
-        <p><strong>用法说明</strong>{note.explanation}</p>
-        <p><strong>结构公式</strong>{note.structure}</p>
+        <p><strong>用法</strong>{note.explanation}</p>
+        <p><strong>公式</strong>{note.structure}</p>
       </div>
       <div className="focus-list">
         {note.examples.map((example) => <p key={example.sentence}><strong>{example.sentence}</strong>{example.pinyin}<br />{example.translation}</p>)}
       </div>
       <div className="focus-list">
-        {note.commonMistakes.map((mistake) => <p key={mistake.wrong}><strong>常见错误</strong>错误：{mistake.wrong}<br />正确：{mistake.correct}<br />{mistake.note}</p>)}
+        {note.commonMistakes.map((mistake) => <p key={mistake.wrong}><strong>常见错误</strong>错：{mistake.wrong}<br />对：{mistake.correct}<br />{mistake.note}</p>)}
       </div>
       <RelatedLinks title="关联句型" items={relatedPatterns} onSelect={onOpenPattern} />
       <RelatedLinks title="关联课文" items={relatedLessons} onSelect={onOpenLesson} />

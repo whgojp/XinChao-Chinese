@@ -3,7 +3,7 @@ import { grammarNotes } from "../../data/grammarNotes";
 import { scenarioLessons } from "../../data/scenarioLessons";
 import { sentencePatterns } from "../../data/sentencePatterns";
 import { LearningRecord, LearningStatus } from "../../types/learning";
-import { ExpressionTabs, ExpressionTab } from "./ExpressionTabs";
+import { ExpressionLang, ExpressionTab, ExpressionTabs } from "./ExpressionTabs";
 import { GrammarNoteCard } from "./GrammarNoteCard";
 import { GrammarNoteDetail } from "./GrammarNoteDetail";
 import { ScenarioLessonCard } from "./ScenarioLessonCard";
@@ -13,11 +13,11 @@ import { SentencePatternDetail } from "./SentencePatternDetail";
 
 type ExpressionSection = "patterns" | "grammar" | "lessons";
 
-const statusLabels: Record<LearningStatus, string> = {
-  new: "新内容",
-  learning: "学习中",
-  mastered: "已掌握",
-  difficult: "易错",
+const statusLabels: Record<LearningStatus, Record<ExpressionLang, string>> = {
+  new: { zh: "新内容", en: "New", vi: "Mới" },
+  learning: { zh: "学习中", en: "Learning", vi: "Đang học" },
+  mastered: { zh: "已掌握", en: "Mastered", vi: "Đã thuộc" },
+  difficult: { zh: "易错", en: "Difficult", vi: "Dễ sai" },
 };
 
 function statusFromRecord(record: LearningRecord | undefined, fallback: LearningStatus) {
@@ -31,11 +31,13 @@ function matchesQuery(values: string[], query: string) {
 }
 
 export function ExpressionModule({
+  lang,
   initialSection,
   query,
   learningStore,
   onSetStatus,
 }: {
+  lang: ExpressionLang;
   initialSection: ExpressionSection;
   query: string;
   learningStore: Record<string, LearningRecord>;
@@ -88,15 +90,7 @@ export function ExpressionModule({
 
   return (
     <section className="learning-page expression-page">
-      <div className="module-header">
-        <div>
-          <span className="panel-kicker">Expression</span>
-          <h2>表达</h2>
-          <p>用句型、语法和场景课文学会说中文。</p>
-        </div>
-        <strong>词汇 → 句型 → 语法 → 场景</strong>
-      </div>
-      <ExpressionTabs activeTab={activeTab} onChange={setActiveTab} />
+      <ExpressionTabs lang={lang} activeTab={activeTab} onChange={setActiveTab} />
 
       {activeTab === "patterns" && (
         <div className="learning-layout">
@@ -109,7 +103,7 @@ export function ExpressionModule({
                   pattern={pattern}
                   active={activePattern.id === pattern.id}
                   status={status}
-                  statusLabel={statusLabels[status]}
+                  statusLabel={statusLabels[status][lang]}
                   onSelect={() => setSelectedPatternId(pattern.id)}
                 />
               );
@@ -120,7 +114,7 @@ export function ExpressionModule({
             grammarNotes={grammarNotes}
             lessons={scenarioLessons}
             status={patternStatus}
-            statusLabel={statusLabels[patternStatus]}
+            statusLabel={statusLabels[patternStatus][lang]}
             onSetStatus={(status) => onSetStatus(`expression-pattern:${activePattern.id}`, status)}
             onOpenGrammar={openGrammar}
             onOpenLesson={openLesson}
@@ -139,7 +133,7 @@ export function ExpressionModule({
                   note={note}
                   active={activeGrammar.id === note.id}
                   status={status}
-                  statusLabel={statusLabels[status]}
+                  statusLabel={statusLabels[status][lang]}
                   onSelect={() => setSelectedGrammarId(note.id)}
                 />
               );
@@ -150,7 +144,7 @@ export function ExpressionModule({
             patterns={sentencePatterns}
             lessons={scenarioLessons}
             status={grammarStatus}
-            statusLabel={statusLabels[grammarStatus]}
+            statusLabel={statusLabels[grammarStatus][lang]}
             onSetStatus={(status) => onSetStatus(`expression-grammar:${activeGrammar.id}`, status)}
             onOpenPattern={openPattern}
             onOpenLesson={openLesson}
@@ -169,7 +163,7 @@ export function ExpressionModule({
                   lesson={lesson}
                   active={activeLesson.id === lesson.id}
                   status={status}
-                  statusLabel={statusLabels[status]}
+                  statusLabel={statusLabels[status][lang]}
                   onSelect={() => setSelectedLessonId(lesson.id)}
                 />
               );
@@ -180,7 +174,7 @@ export function ExpressionModule({
             patterns={sentencePatterns}
             grammarNotes={grammarNotes}
             status={lessonStatus}
-            statusLabel={statusLabels[lessonStatus]}
+            statusLabel={statusLabels[lessonStatus][lang]}
             onSetStatus={(status) => onSetStatus(`expression-lesson:${activeLesson.id}`, status)}
             onOpenPattern={openPattern}
             onOpenGrammar={openGrammar}

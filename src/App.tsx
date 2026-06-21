@@ -5,21 +5,30 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  Download,
   Flag,
+  Github,
   Globe2,
+  Info,
+  Moon,
   PenLine,
   Play,
   RotateCcw,
   Search,
   SkipBack,
   SkipForward,
+  Sparkles,
+  Sun,
   Target,
+  Trees,
+  X,
   Volume2,
 } from "lucide-react";
 import HanziWriter, { StrokeData } from "hanzi-writer";
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type PointerEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ExpressionModule } from "./components/expression/ExpressionModule";
-import { ConfusingSoundPage } from "./components/pronunciation/ConfusingSoundPage";
+import { PronunciationPracticePage } from "./components/pronunciation/PronunciationPracticePage";
 import { availableSyllableAudio } from "./data/audioAvailability";
 import { confusingSoundGroups } from "./data/confusingSounds";
 import { grammarNotes } from "./data/grammarNotes";
@@ -27,8 +36,9 @@ import pinyinData from "./data/pinyin-syllables.json";
 import { finals, initials, SoundItem } from "./data/pinyin";
 import { scenarioLessons } from "./data/scenarioLessons";
 import { sentencePatterns } from "./data/sentencePatterns";
+import { soundChangeRules } from "./data/soundChangeRules";
 import { HskDictionaryEntry, LearningRecord, LearningStatus } from "./types/learning";
-import { MinimalPair } from "./types/pronunciation";
+import { localizedText, MinimalPair, PronunciationLang } from "./types/pronunciation";
 import { createLearningRecord, isReviewDue, scheduleLearningRecord } from "./utils/reviewScheduler";
 import { playPinyinAudio } from "./utils/speech";
 
@@ -46,10 +56,36 @@ type Module =
   | "mistakes"
   | "progress";
 type Lang = "zh" | "en" | "vi";
+type Theme = "default" | "morning" | "ink" | "forest";
+type HeaderMenu = "language" | "theme" | null;
 type Status = "new" | "learning" | "hard" | "mastered";
 type Filter = "all" | "high" | "hard" | "mastered" | "rare";
 type LearningStore = Record<string, LearningRecord>;
 type DictionaryManifest = { total: number; levels: Array<{ level: string; file: string; count: number }> };
+type DictionaryExample = {
+  zh: string;
+  pinyin?: string;
+  en: string;
+};
+type DictionaryEnrichment = {
+  english?: string[];
+  traditional?: string;
+  classifiers?: string[];
+  radical?: string;
+  strokeCount?: number;
+  structure?: string;
+  components?: string[];
+  decomposition?: string;
+  examples?: DictionaryExample[];
+};
+type DictionaryEnrichmentPayload = {
+  generatedAt: string;
+  count: number;
+  definitionCount: number;
+  exampleCount: number;
+  hanziCount: number;
+  entries: Record<string, DictionaryEnrichment>;
+};
 type ProgressRecommendation = {
   module: Module;
   title: Record<Lang, string>;
@@ -70,6 +106,10 @@ type StrokeQuizState = "idle" | "active" | "complete";
 const DICTIONARY_PAGE_SIZE = 120;
 const CHARACTER_PAGE_SIZE = 120;
 const RELATED_WORD_PAGE_SIZE = 24;
+const GRAPH_WORD_PAGE_SIZE = 24;
+const APP_VERSION = "V1.3";
+const GITHUB_REPO_URL = "https://github.com/whgojp/XinChao-Chinese";
+const hskLevelKeys = ["一级", "二级", "三级", "四级", "五级", "六级", "高等"];
 const hskCharacterCounts: Record<string, number> = {
   一级: 205,
   二级: 195,
@@ -134,6 +174,8 @@ type PinyinData = {
 const data = pinyinData as PinyinData;
 const learningStorageKey = "xinchao:learning-status:v1";
 const moduleStorageKey = "xinchao:current-module:v1";
+const languageStorageKey = "xinchao:lang:v1.3";
+const themeStorageKey = "xinchao:theme:v1";
 
 const vietnameseMeaning: Record<string, string> = {
   dad: "bố / ba",
@@ -250,7 +292,7 @@ const copy = {
     review: "复习",
     sounds: "基础发音",
     syllables: "拼音组合",
-    confusingSounds: "易混音",
+    confusingSounds: "发音训练",
     characters: "汉字",
     strokes: "汉字笔顺",
     characterWords: "字词关系",
@@ -262,8 +304,8 @@ const copy = {
     lessons: "场景课文",
     progressPage: "学习进度",
     tones: "声调练习",
-    confusing: "易混音",
-    search: "搜索 p、pa、pà、怕、zh、ang",
+    confusing: "发音训练",
+    search: "搜索拼音、汉字、词语、句型，例如：爱、ai、你好、我是",
     selected: "当前选中",
     currentSound: "当前音",
     meaning: "中文释义",
@@ -313,18 +355,82 @@ const copy = {
     markLearning: "恢复学习中",
     moduleGoal: "学习目标",
     reserved: "功能入口已预留，下一版可接入练习逻辑。",
-    charactersDesc: "从 HSK 单字开始，按等级连接读音、词性、例词和笔画练习。",
+    charactersDesc: "按 HSK 等级学习单字、读音和笔画。",
     strokesDesc: "笔顺练习已放入学汉字详情页。",
     characterWordsDesc: "从一个汉字出发，查看它能组成哪些 HSK 词语。",
     mistakesDesc: "易错本入口已预留，后续汇总发音、汉字、词汇和句型错题。",
-    confusingDesc: "集中训练初学者最容易混淆的中文发音。",
+    confusingDesc: "通过相似音对比、声调练习和音变规则，提升真实中文发音能力。",
     dictionaryLoadingDesc: "正在加载新版 HSK 字典数据。",
     dictionaryEmptyDesc: "按新版 HSK 词汇标准学习单字和词语。",
     dictionaryDesc: "按新版 HSK 标准学习词语，保留等级、词性、拆字和笔画。",
+    charactersHint: "HSK 单字：按等级浏览汉字，查看读音、词性、相关词语和笔画练习。",
+    vocabularyHint: "HSK 词语：按等级学习词条，查看拼音、词性、拆字和多字笔画。",
+    characterWordsHint: "字词关系：从一个汉字出发，查看它能组成的 HSK 词语和关系图谱。",
     grammarDesc: "用句型模板快速造句，替换词语生成自己的句子。",
     grammarPointsDesc: "把常见语法拆成小规则、例句和易错提醒。",
     lessonsDesc: "在真实场景短对话里使用句型、语法和词汇。",
     progressDesc: "根据本机学习状态，给出下一步入门路线。",
+    levelAll: "全部",
+    level1: "一级",
+    level2: "二级",
+    level3: "三级",
+    level4: "四级",
+    level5: "五级",
+    level6: "六级",
+    levelAdvanced: "高等",
+    page: "页",
+    previousPage: "上一页",
+    nextPage: "下一页",
+    firstPage: "第一页",
+    lastPage: "最后一页",
+    strokeLabel: "笔画",
+    strokeAnimation: "笔顺动画",
+    strokeAnimationShort: "动画",
+    tracingPractice: "描红练习",
+    tracingPracticeShort: "描红",
+    reset: "重置",
+    strokeLoadError: "暂时无法加载这个字的笔画数据。",
+    strokeFeedback: "错笔 {count} 次 · 按正确笔顺在格子里书写",
+    strokeFeedbackCompact: "错笔 {count}",
+    partOfSpeechUnknown: "未标注词性",
+    characterEntry: "单字",
+    entryShape: "词形",
+    order: "序号",
+    relatedWords: "相关词语",
+    noRelatedWords: "暂无同级词语",
+    hskWordsContain: "{count} 个 HSK 词语包含这个汉字",
+    wordCount: "{count} 词",
+    wordEntry: "词条",
+    partOfSpeech: "词性",
+    englishDefinition: "英文释义",
+    traditionalForm: "繁体",
+    classifiers: "量词",
+    strokeCount: "笔画数",
+    radical: "部首",
+    structure: "结构",
+    components: "部件",
+    decomposition: "字形拆解",
+    examples: "例句",
+    noEnrichment: "暂无扩展字段",
+    githubProject: "GitHub 项目",
+    aboutProject: "关于项目",
+    close: "关闭",
+    aboutTitle: "关于 XinChao Chinese",
+    aboutProjectTitle: "项目介绍",
+    aboutProjectBody: "XinChao Chinese 是一个开源中文学习工具，帮助初学者从发音、汉字、表达到复习，逐步建立中文学习路径。",
+    aboutWhyTitle: "为什么做这个项目",
+    aboutWhyBody: "这个项目的初衷是把中文学习做得更结构化、更可视化、更适合练习，而不是只展示知识点。",
+    aboutCoversTitle: "项目覆盖",
+    aboutOpenSourceTitle: "开源说明",
+    aboutOpenSourceBody: "这个项目是开源的，欢迎反馈、贡献内容和提出改进建议。",
+    aboutAuthorTitle: "作者",
+    aboutAuthorBody: "Created by the XinChao Chinese maintainer.",
+    aboutGithubLink: "在 GitHub 查看项目",
+    theme: "主题",
+    themeDefault: "默认",
+    themeMorning: "晨光",
+    themeInk: "墨色",
+    themeForest: "森林",
   },
   en: {
     langName: "English",
@@ -336,7 +442,7 @@ const copy = {
     review: "Review",
     sounds: "Basic sounds",
     syllables: "Syllables",
-    confusingSounds: "Confusing sounds",
+    confusingSounds: "Pronunciation Practice",
     characters: "Characters",
     strokes: "Stroke order",
     characterWords: "Character links",
@@ -348,8 +454,8 @@ const copy = {
     lessons: "Scenario Lessons",
     progressPage: "Progress",
     tones: "Tone drills",
-    confusing: "Confusing pairs",
-    search: "Search p, pa, pà, 怕, zh, ang",
+    confusing: "Pronunciation Practice",
+    search: "Search pinyin, characters, words, or sentence patterns",
     selected: "Selected",
     currentSound: "Current sound",
     meaning: "Meaning",
@@ -399,30 +505,94 @@ const copy = {
     markLearning: "Back to learning",
     moduleGoal: "Goal",
     reserved: "Entry reserved. Drill logic can be connected later.",
-    charactersDesc: "Start with HSK characters, then connect pronunciation, part of speech, words, and stroke practice.",
+    charactersDesc: "Study HSK characters by level with pronunciation and strokes.",
     strokesDesc: "Stroke-order practice now lives inside character detail.",
     characterWordsDesc: "Start from one character and see the HSK words it forms.",
     mistakesDesc: "Mistake book is reserved for pronunciation, character, vocabulary, and pattern review.",
-    confusingDesc: "Practice the Mandarin sounds beginners most often confuse.",
+    confusingDesc: "Improve real Mandarin pronunciation through similar sound comparison, tone practice, and sound change rules.",
     dictionaryLoadingDesc: "Loading the new HSK dictionary data.",
     dictionaryEmptyDesc: "Learn characters and words with the new HSK vocabulary standard.",
     dictionaryDesc: "Learn HSK words with levels, parts of speech, and notation tags.",
+    charactersHint: "HSK characters: browse by level, then review pronunciation, part of speech, related words, and strokes.",
+    vocabularyHint: "HSK words: study entries by level with pinyin, part of speech, character breakdown, and multi-character strokes.",
+    characterWordsHint: "Character-word links: start from one character and explore the HSK words and graph it forms.",
     grammarDesc: "Use sentence patterns to build your own sentences with substitutions.",
     grammarPointsDesc: "Break common grammar into small rules, examples, and mistake notes.",
     lessonsDesc: "Use short scenario dialogues to connect patterns, grammar, and words.",
     progressDesc: "Use local learning status to recommend the next entry-level step.",
+    levelAll: "All",
+    level1: "Level 1",
+    level2: "Level 2",
+    level3: "Level 3",
+    level4: "Level 4",
+    level5: "Level 5",
+    level6: "Level 6",
+    levelAdvanced: "Advanced",
+    page: "page",
+    previousPage: "Previous",
+    nextPage: "Next",
+    firstPage: "First page",
+    lastPage: "Last page",
+    strokeLabel: "Strokes",
+    strokeAnimation: "Animate strokes",
+    strokeAnimationShort: "Animate",
+    tracingPractice: "Trace",
+    tracingPracticeShort: "Trace",
+    reset: "Reset",
+    strokeLoadError: "Stroke data is temporarily unavailable for this character.",
+    strokeFeedback: "{count} mistakes · Trace in the grid using the correct stroke order.",
+    strokeFeedbackCompact: "{count} mistakes",
+    partOfSpeechUnknown: "Part of speech not tagged",
+    characterEntry: "Character",
+    entryShape: "Form",
+    order: "Order",
+    relatedWords: "Related words",
+    noRelatedWords: "No same-level words yet",
+    hskWordsContain: "{count} HSK words contain this character",
+    wordCount: "{count} words",
+    wordEntry: "Entry",
+    partOfSpeech: "Part of speech",
+    englishDefinition: "English meaning",
+    traditionalForm: "Traditional",
+    classifiers: "Classifiers",
+    strokeCount: "Stroke count",
+    radical: "Radical",
+    structure: "Structure",
+    components: "Components",
+    decomposition: "Decomposition",
+    examples: "Examples",
+    noEnrichment: "No extra fields yet",
+    githubProject: "GitHub Repository",
+    aboutProject: "About this project",
+    close: "Close",
+    aboutTitle: "About XinChao Chinese",
+    aboutProjectTitle: "About the Project",
+    aboutProjectBody: "XinChao Chinese is an open-source Chinese learning toolkit that helps beginners build a structured learning path from pronunciation and characters to expression and review.",
+    aboutWhyTitle: "Why I Built This",
+    aboutWhyBody: "The goal is to make Chinese learning more structured, visual, and practice-oriented instead of only presenting static knowledge.",
+    aboutCoversTitle: "What It Covers",
+    aboutOpenSourceTitle: "Open Source",
+    aboutOpenSourceBody: "This project is open source. Feedback, contributions, and learning resources are welcome.",
+    aboutAuthorTitle: "Author",
+    aboutAuthorBody: "Created by the XinChao Chinese maintainer.",
+    aboutGithubLink: "View project on GitHub",
+    theme: "Theme",
+    themeDefault: "Default",
+    themeMorning: "Morning",
+    themeInk: "Ink",
+    themeForest: "Forest",
   },
   vi: {
     langName: "Tiếng Việt",
     title: "Bảng âm tiết Pinyin tiếng Trung",
-    subtitle: "Công cụ luyện phát âm tiếng Trung cho người Việt.",
+    subtitle: "Công cụ nhập môn tích hợp phát âm, chữ Hán, diễn đạt và ôn tập tiếng Trung.",
     productName: "XinChao Chinese",
     pronunciation: "Phát âm",
     expression: "Diễn đạt",
     review: "Ôn tập",
     sounds: "Âm cơ bản",
     syllables: "Âm tiết",
-    confusingSounds: "Âm dễ nhầm",
+    confusingSounds: "Pronunciation Practice",
     characters: "Chữ Hán",
     strokes: "Thứ tự nét",
     characterWords: "Ghép từ",
@@ -434,8 +604,8 @@ const copy = {
     lessons: "Bài theo ngữ cảnh",
     progressPage: "Tiến độ",
     tones: "Luyện thanh",
-    confusing: "Âm dễ nhầm",
-    search: "Tìm p, pa, pà, 怕, zh, ang",
+    confusing: "Pronunciation Practice",
+    search: "Tìm pinyin, chữ Hán, từ hoặc mẫu câu",
     selected: "Đang chọn",
     currentSound: "Âm hiện tại",
     meaning: "Nghĩa",
@@ -485,18 +655,82 @@ const copy = {
     markLearning: "Học lại",
     moduleGoal: "Mục tiêu",
     reserved: "Đã chừa chỗ. Có thể nối logic luyện tập ở bản sau.",
-    charactersDesc: "Bắt đầu với chữ Hán thường gặp, rồi nối âm đọc, nghĩa và từ ví dụ.",
+    charactersDesc: "Học chữ Hán theo cấp HSK, kèm âm đọc và nét viết.",
     strokesDesc: "Mục luyện thứ tự nét đã được chừa chỗ cho chế độ viết từng bước.",
     characterWordsDesc: "Mở rộng từ một chữ sang các từ thường dùng.",
     mistakesDesc: "Sổ lỗi sai đã được chừa chỗ cho phát âm, chữ Hán, từ vựng và mẫu câu.",
-    confusingDesc: "Luyện các âm tiếng Trung mà người Việt dễ nhầm nhất.",
+    confusingDesc: "Improve real Mandarin pronunciation through similar sound comparison, tone practice, and sound change rules.",
     dictionaryLoadingDesc: "Đang tải dữ liệu từ điển HSK mới.",
     dictionaryEmptyDesc: "Học chữ Hán và từ vựng theo chuẩn HSK mới.",
     dictionaryDesc: "Học chữ Hán và từ vựng theo chuẩn HSK mới, kèm cấp độ, từ loại và ký hiệu đặc biệt.",
+    charactersHint: "Chữ HSK: duyệt theo cấp, xem âm đọc, từ loại, từ liên quan và luyện nét.",
+    vocabularyHint: "Từ HSK: học mục từ theo cấp, kèm pinyin, từ loại, tách chữ và luyện nét nhiều chữ.",
+    characterWordsHint: "Quan hệ chữ-từ: bắt đầu từ một chữ để xem các từ HSK và sơ đồ liên quan.",
     grammarDesc: "Dùng mẫu câu và từ thay thế để tự đặt câu.",
     grammarPointsDesc: "Tách ngữ pháp thường gặp thành quy tắc nhỏ, ví dụ và lỗi dễ sai.",
     lessonsDesc: "Dùng hội thoại theo ngữ cảnh để nối mẫu câu, ngữ pháp và từ vựng.",
     progressDesc: "Dựa trên trạng thái học trên máy để gợi ý bước nhập môn tiếp theo.",
+    levelAll: "Tất cả",
+    level1: "Cấp 1",
+    level2: "Cấp 2",
+    level3: "Cấp 3",
+    level4: "Cấp 4",
+    level5: "Cấp 5",
+    level6: "Cấp 6",
+    levelAdvanced: "Nâng cao",
+    page: "trang",
+    previousPage: "Trước",
+    nextPage: "Sau",
+    firstPage: "Trang đầu",
+    lastPage: "Trang cuối",
+    strokeLabel: "Nét",
+    strokeAnimation: "Hoạt ảnh nét",
+    strokeAnimationShort: "Hoạt ảnh",
+    tracingPractice: "Luyện tô",
+    tracingPracticeShort: "Tô",
+    reset: "Đặt lại",
+    strokeLoadError: "Tạm thời không tải được dữ liệu nét của chữ này.",
+    strokeFeedback: "{count} lỗi · Viết trong ô theo đúng thứ tự nét.",
+    strokeFeedbackCompact: "{count} lỗi",
+    partOfSpeechUnknown: "Chưa gắn từ loại",
+    characterEntry: "Chữ",
+    entryShape: "Dạng chữ",
+    order: "Thứ tự",
+    relatedWords: "Từ liên quan",
+    noRelatedWords: "Chưa có từ cùng cấp",
+    hskWordsContain: "{count} từ HSK chứa chữ này",
+    wordCount: "{count} từ",
+    wordEntry: "Mục từ",
+    partOfSpeech: "Từ loại",
+    englishDefinition: "Nghĩa tiếng Anh",
+    traditionalForm: "Phồn thể",
+    classifiers: "Lượng từ",
+    strokeCount: "Số nét",
+    radical: "Bộ thủ",
+    structure: "Cấu trúc",
+    components: "Thành phần",
+    decomposition: "Tách cấu trúc",
+    examples: "Ví dụ",
+    noEnrichment: "Chưa có trường mở rộng",
+    githubProject: "Dự án GitHub",
+    aboutProject: "Về dự án",
+    close: "Đóng",
+    aboutTitle: "Về XinChao Chinese",
+    aboutProjectTitle: "Giới thiệu dự án",
+    aboutProjectBody: "XinChao Chinese là một công cụ học tiếng Trung mã nguồn mở, giúp người mới xây dựng lộ trình từ phát âm, chữ Hán đến diễn đạt và ôn tập.",
+    aboutWhyTitle: "Vì sao xây dựng dự án này",
+    aboutWhyBody: "Mục tiêu là làm việc học tiếng Trung có cấu trúc, trực quan và thiên về luyện tập hơn thay vì chỉ trình bày kiến thức tĩnh.",
+    aboutCoversTitle: "Nội dung bao gồm",
+    aboutOpenSourceTitle: "Mã nguồn mở",
+    aboutOpenSourceBody: "Dự án là mã nguồn mở. Phản hồi, đóng góp và tài nguyên học tập đều được chào đón.",
+    aboutAuthorTitle: "Tác giả",
+    aboutAuthorBody: "Created by the XinChao Chinese maintainer.",
+    aboutGithubLink: "Xem dự án trên GitHub",
+    theme: "Giao diện",
+    themeDefault: "Mặc định",
+    themeMorning: "Ban mai",
+    themeInk: "Mực tối",
+    themeForest: "Rừng xanh",
   },
 } satisfies Record<Lang, Record<string, string>>;
 
@@ -535,15 +769,27 @@ const moduleGroups: Array<{ labelKey: keyof typeof copy.zh; modules: Array<{ id:
 ];
 
 const moduleIds = moduleGroups.flatMap((group) => group.modules.map((item) => item.id));
-const initialRows = [
-  ["b", "p", "m", "f", "d", "t", "n", "l"],
-  ["g", "k", "h", "j", "q", "x", "zh", "ch"],
-  ["sh", "r", "z", "c", "s", "y", "w"],
+type SoundTeachingGroup = {
+  label: Record<Lang, string>;
+  ids: string[];
+};
+
+const initialTeachingGroups: SoundTeachingGroup[] = [
+  { label: { zh: "双唇音", en: "Bilabial", vi: "Bilabial" }, ids: ["b", "p", "m"] },
+  { label: { zh: "唇齿音", en: "Labiodental", vi: "Labiodental" }, ids: ["f"] },
+  { label: { zh: "舌尖音", en: "Tongue Tip", vi: "Tongue Tip" }, ids: ["d", "t", "n", "l"] },
+  { label: { zh: "舌根音", en: "Back Tongue", vi: "Back Tongue" }, ids: ["g", "k", "h"] },
+  { label: { zh: "舌面音", en: "Palatal", vi: "Palatal" }, ids: ["j", "q", "x"] },
+  { label: { zh: "卷舌音", en: "Retroflex", vi: "Retroflex" }, ids: ["zh", "ch", "sh", "r"] },
+  { label: { zh: "平舌音", en: "Dental", vi: "Dental" }, ids: ["z", "c", "s"] },
+  { label: { zh: "半元音", en: "Glides", vi: "Glides" }, ids: ["y", "w"] },
 ];
-const finalRows = [
-  ["a", "o", "e", "i", "u", "ü", "ai", "ei"],
-  ["ui", "ao", "ou", "iu", "ie", "üe", "er", "an"],
-  ["en", "in", "un", "ün", "ang", "eng", "ing", "ong"],
+
+const finalTeachingGroups: SoundTeachingGroup[] = [
+  { label: { zh: "单韵母", en: "Simple Finals", vi: "Simple Finals" }, ids: ["a", "o", "e", "i", "u", "ü"] },
+  { label: { zh: "复韵母", en: "Compound Finals", vi: "Compound Finals" }, ids: ["ai", "ei", "ui", "ao", "ou", "iu", "ie", "üe", "er"] },
+  { label: { zh: "前鼻韵母", en: "Front Nasal Finals", vi: "Front Nasal Finals" }, ids: ["an", "en", "in", "un", "ün"] },
+  { label: { zh: "后鼻韵母", en: "Back Nasal Finals", vi: "Back Nasal Finals" }, ids: ["ang", "eng", "ing", "ong"] },
 ];
 
 function isModule(value: string | null): value is Module {
@@ -554,6 +800,18 @@ function readCurrentModule(): Module {
   if (typeof window === "undefined") return "syllables";
   const savedModule = window.localStorage.getItem(moduleStorageKey);
   return isModule(savedModule) ? savedModule : "syllables";
+}
+
+function readCurrentLang(): Lang {
+  if (typeof window === "undefined") return "en";
+  const savedLang = window.localStorage.getItem(languageStorageKey);
+  return savedLang === "en" || savedLang === "vi" || savedLang === "zh" ? savedLang : "en";
+}
+
+function readCurrentTheme(): Theme {
+  if (typeof window === "undefined") return "default";
+  const savedTheme = window.localStorage.getItem(themeStorageKey);
+  return savedTheme === "morning" || savedTheme === "ink" || savedTheme === "forest" || savedTheme === "default" ? savedTheme : "default";
 }
 
 function moduleIcon(module: Module, size = 15) {
@@ -641,6 +899,13 @@ const languageOptions: Array<{ lang: Lang; dot: string }> = [
   { lang: "en", dot: "blue" },
 ];
 
+const themeOptions: Array<{ theme: Theme; labelKey: "themeDefault" | "themeMorning" | "themeInk" | "themeForest"; icon: ReactNode }> = [
+  { theme: "default", labelKey: "themeDefault", icon: <Sparkles size={15} /> },
+  { theme: "morning", labelKey: "themeMorning", icon: <Sun size={15} /> },
+  { theme: "ink", labelKey: "themeInk", icon: <Moon size={15} /> },
+  { theme: "forest", labelKey: "themeForest", icon: <Trees size={15} /> },
+];
+
 function readLearningStore(): LearningStore {
   if (typeof window === "undefined") return {};
   try {
@@ -682,6 +947,31 @@ function learningStatusForKey(store: LearningStore, key: string, fallback: Learn
 
 function learningRecordForKey(store: LearningStore, key: string, fallback: LearningStatus = "new"): LearningRecord {
   return store[key] || createLearningRecord(fallback);
+}
+
+function template(text: string, values: Record<string, string | number>) {
+  return Object.entries(values).reduce((result, [key, value]) => result.split(`{${key}}`).join(String(value)), text);
+}
+
+function hskLevelLabel(level: string, lang: Lang) {
+  const labels: Record<string, keyof typeof copy.zh> = {
+    全部: "levelAll",
+    一级: "level1",
+    二级: "level2",
+    三级: "level3",
+    四级: "level4",
+    五级: "level5",
+    六级: "level6",
+    高等: "levelAdvanced",
+  };
+  return copy[lang][labels[level] || "levelAll"] || level;
+}
+
+function pageRangeLabel(lang: Lang, page: number, pageCount: number, start: number, end: number, total: number) {
+  const range = total ? `${start}-${end}` : "0";
+  if (lang === "zh") return `第 ${page} / ${pageCount} 页 · ${range} / ${total}`;
+  if (lang === "vi") return `Trang ${page} / ${pageCount} · ${range} / ${total}`;
+  return `Page ${page} / ${pageCount} · ${range} / ${total}`;
 }
 
 function groupItems(items: SoundItem[]) {
@@ -797,30 +1087,62 @@ function matchesSyllable(item: Syllable, query: string) {
   return matchesSearch([item.pinyin, item.initial, item.final, item.bopomofo, ...item.syllables.flatMap((tone) => [tone.full, tone.num, tone.char])], query);
 }
 
-function LanguageSwitcher({ lang, setLang }: { lang: Lang; setLang: (lang: Lang) => void }) {
-  const [open, setOpen] = useState(false);
+function LanguageSwitcher({ lang, setLang, open, onOpenChange }: { lang: Lang; setLang: (lang: Lang) => void; open: boolean; onOpenChange: (open: boolean) => void }) {
   const t = copy[lang];
   return (
     <div className="language-picker compact">
-      <button className="language-toggle" type="button" onClick={() => setOpen((value) => !value)}>
+      <button className="language-toggle" type="button" onClick={() => onOpenChange(!open)} aria-expanded={open}>
         <Globe2 size={17} />
         {t.langName}
         <ChevronDown className={open ? "open" : ""} size={16} />
       </button>
       {open && (
-        <div className="language-menu">
+        <div className="header-menu language-menu">
           {languageOptions.map((option) => (
             <button
               key={option.lang}
               type="button"
               onClick={() => {
                 setLang(option.lang);
-                setOpen(false);
+                onOpenChange(false);
               }}
             >
               <span className={`lang-dot ${option.dot}`} />
-              {copy[option.lang].langName}
+              <span>{copy[option.lang].langName}</span>
               {lang === option.lang && <Check size={17} />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ThemeSwitcher({ lang, theme, setTheme, open, onOpenChange }: { lang: Lang; theme: Theme; setTheme: (theme: Theme) => void; open: boolean; onOpenChange: (open: boolean) => void }) {
+  const t = copy[lang];
+  const currentTheme = themeOptions.find((option) => option.theme === theme) || themeOptions[0];
+  return (
+    <div className="theme-picker compact">
+      <button className="theme-toggle" type="button" onClick={() => onOpenChange(!open)} title={t.theme} aria-label={t.theme} aria-expanded={open}>
+        {currentTheme.icon}
+        <span>{t[currentTheme.labelKey]}</span>
+        <ChevronDown className={open ? "open" : ""} size={15} />
+      </button>
+      {open && (
+        <div className="header-menu theme-menu">
+          {themeOptions.map((option) => (
+            <button
+              key={option.theme}
+              data-theme-option={option.theme}
+              type="button"
+              onClick={() => {
+                setTheme(option.theme);
+                onOpenChange(false);
+              }}
+            >
+              {option.icon}
+              <span>{t[option.labelKey]}</span>
+              {theme === option.theme && <Check size={16} />}
             </button>
           ))}
         </div>
@@ -853,11 +1175,160 @@ function ProgressSummary({ lang, learningStore }: { lang: Lang; learningStore: L
   );
 }
 
+function currentModuleGroup(module: Module) {
+  return moduleGroups.find((group) => group.modules.some((item) => item.id === module)) || moduleGroups[0];
+}
+
+function BrandBlock({ lang }: { lang: Lang }) {
+  const t = copy[lang];
+  const shortSubtitle = lang === "zh" ? "中文学习工具" : lang === "en" ? "Chinese Learning Toolkit" : "Công cụ học tiếng Trung";
+  return (
+    <div className="brand-block">
+      <h1>
+        <span>{t.productName}</span>
+        <small>{APP_VERSION.toLowerCase()}</small>
+      </h1>
+      <p title={t.subtitle}>{shortSubtitle}</p>
+    </div>
+  );
+}
+
+function HeaderSearch({ value, placeholder, onChange }: { value: string; placeholder: string; onChange: (value: string) => void }) {
+  return (
+    <label className="search-box header-search">
+      <Search size={17} />
+      <input value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} />
+    </label>
+  );
+}
+
+function PrimaryNav({ lang, module, onNavigate }: { lang: Lang; module: Module; onNavigate: (module: Module) => void }) {
+  const t = copy[lang];
+  return (
+    <nav className="primary-nav" aria-label="Primary learning navigation">
+      {moduleGroups.map((group) => {
+        const active = group.modules.some((item) => item.id === module);
+        const firstModule = group.modules[0].id;
+        return (
+          <button key={String(group.labelKey)} className={active ? "active" : ""} type="button" onClick={() => onNavigate(firstModule)}>
+            {moduleIcon(firstModule, 16)}
+            {t[group.labelKey]}
+          </button>
+        );
+      })}
+    </nav>
+  );
+}
+
+function SecondaryNav({ lang, module, onNavigate }: { lang: Lang; module: Module; onNavigate: (module: Module) => void }) {
+  const t = copy[lang];
+  const group = currentModuleGroup(module);
+  const hints: Partial<Record<Module, string>> = {
+    characters: t.charactersHint,
+    dictionary: t.vocabularyHint,
+    characterWords: t.characterWordsHint,
+  };
+  return (
+    <nav className="secondary-nav" aria-label="Current module navigation">
+      {group.modules.map((item) => {
+        const hint = hints[item.id];
+        return (
+          <button
+            key={item.id}
+            className={module === item.id ? "active" : ""}
+            type="button"
+            onClick={() => onNavigate(item.id)}
+            title={hint || t[item.labelKey]}
+            aria-label={hint ? `${t[item.labelKey]}：${hint}` : t[item.labelKey]}
+            data-tooltip={hint}
+          >
+            {moduleIcon(item.id, 15)}
+            {t[item.labelKey]}
+          </button>
+        );
+      })}
+    </nav>
+  );
+}
+
+function HeaderActions({ lang, setLang, theme, setTheme, onOpenAbout }: { lang: Lang; setLang: (lang: Lang) => void; theme: Theme; setTheme: (theme: Theme) => void; onOpenAbout: () => void }) {
+  const [openMenu, setOpenMenu] = useState<HeaderMenu>(null);
+  const t = copy[lang];
+  return (
+    <div className="global-actions">
+      <a className="icon-action" href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer" title={t.githubProject} aria-label={t.githubProject}>
+        <Github size={17} />
+        <span>GitHub</span>
+      </a>
+      <button className="icon-action" type="button" onClick={onOpenAbout} title={t.aboutProject} aria-label={t.aboutProject}>
+        <Info size={17} />
+        <span>About</span>
+      </button>
+      <LanguageSwitcher lang={lang} setLang={setLang} open={openMenu === "language"} onOpenChange={(open) => setOpenMenu(open ? "language" : null)} />
+      <ThemeSwitcher lang={lang} theme={theme} setTheme={setTheme} open={openMenu === "theme"} onOpenChange={(open) => setOpenMenu(open ? "theme" : null)} />
+    </div>
+  );
+}
+
+function AboutProjectDialog({ lang, onClose }: { lang: Lang; onClose: () => void }) {
+  const t = copy[lang];
+  const covered = [
+    t.pronunciation,
+    t.characters,
+    t.expression,
+    t.review,
+    t.dictionary,
+    t.strokeAnimation,
+    t.grammar,
+    t.lessons,
+  ];
+
+  return (
+    <div className="about-backdrop" role="dialog" aria-modal="true" aria-labelledby="about-title" onClick={onClose}>
+      <section className="about-dialog" onClick={(event) => event.stopPropagation()}>
+        <header>
+          <div>
+            <span className="panel-kicker">XinChao Chinese</span>
+            <h2 id="about-title">{t.aboutTitle}</h2>
+          </div>
+          <button type="button" onClick={onClose} aria-label={t.close}>
+            <X size={18} />
+          </button>
+        </header>
+        <div className="about-dialog-body">
+          <section>
+            <h3>{t.aboutProjectTitle}</h3>
+            <p>{t.aboutProjectBody}</p>
+          </section>
+          <section>
+            <h3>{t.aboutWhyTitle}</h3>
+            <p>{t.aboutWhyBody}</p>
+          </section>
+          <section>
+            <h3>{t.aboutCoversTitle}</h3>
+            <div className="about-chip-list">
+              {covered.map((item) => <span key={item}>{item}</span>)}
+            </div>
+          </section>
+          <section>
+            <h3>{t.aboutOpenSourceTitle}</h3>
+            <p>{t.aboutOpenSourceBody}</p>
+          </section>
+          <section>
+            <h3>{t.aboutAuthorTitle}</h3>
+            <p>{t.aboutAuthorBody}</p>
+            <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">{t.aboutGithubLink}</a>
+          </section>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 function PinyinCard({ item, selected, lang, status, onSelect }: { item: SoundItem; selected: boolean; lang: Lang; status: Status; onSelect: (item: SoundItem) => void }) {
-  const meta = metaFor(item);
   return (
     <button className={["sound-card", `status-${status}`, selected ? "active" : ""].join(" ")} type="button" onClick={() => onSelect(item)}>
-      <span className="status-dot" aria-label={statusLabels[status][lang]} />
+      <span className="status-dot" aria-label={statusLabels[status][lang]} title={statusLabels[status][lang]} />
       <span className="sound-label">{item.label}</span>
       <span className="sound-example">{item.sample} {item.samplePinyin}</span>
     </button>
@@ -880,8 +1351,11 @@ function PinyinGroup({ group, items, selectedSound, lang, learningStore, onSelec
   );
 }
 
-function SoundAlphabetPanel({ title, subtitle, rows, items, selectedSound, lang, learningStore, onSelect }: { title: string; subtitle: string; rows: string[][]; items: SoundItem[]; selectedSound: SoundItem; lang: Lang; learningStore: LearningStore; onSelect: (item: SoundItem) => void }) {
+function SoundAlphabetPanel({ title, subtitle, groups, items, selectedSound, lang, learningStore, onSelect }: { title: string; subtitle: string; groups: SoundTeachingGroup[]; items: SoundItem[]; selectedSound: SoundItem; lang: Lang; learningStore: LearningStore; onSelect: (item: SoundItem) => void }) {
   const itemById = new Map(items.map((item) => [item.id, item]));
+  const visibleGroups = groups
+    .map((group) => ({ ...group, items: group.ids.map((id) => itemById.get(id)).filter(Boolean) as SoundItem[] }))
+    .filter((group) => group.items.length > 0);
   return (
     <section className="alphabet-panel">
       <div className="section-heading alphabet-heading">
@@ -889,13 +1363,11 @@ function SoundAlphabetPanel({ title, subtitle, rows, items, selectedSound, lang,
         <p>{subtitle}</p>
       </div>
       <div className="alphabet-board">
-        {rows.map((row, index) => (
-          <div className="alphabet-row" key={`${title}-${index}`}>
-            <span className="alphabet-row-label">{lang === "en" ? `Row ${index + 1}` : `第 ${index + 1} 行`}</span>
+        {visibleGroups.map((group) => (
+          <div className="alphabet-row" key={`${title}-${group.label.zh}`}>
+            <span className="alphabet-row-label">{group.label[lang]}</span>
             <div className="alphabet-cells">
-              {row.map((id) => {
-                const item = itemById.get(id);
-                if (!item) return <span className="sound-card placeholder" key={id} />;
+              {group.items.map((item) => {
                 return (
                   <PinyinCard
                     key={item.id}
@@ -1115,13 +1587,13 @@ function ModuleHeader({ title, description, progress }: { title: string; descrip
   );
 }
 
-function HskLevelTabs({ manifest, selectedLevel, setSelectedLevel, countsByLevel }: { manifest: DictionaryManifest | null; selectedLevel: string; setSelectedLevel: (level: string) => void; countsByLevel?: Record<string, number> }) {
+function HskLevelTabs({ lang, manifest, selectedLevel, setSelectedLevel, countsByLevel }: { lang: Lang; manifest: DictionaryManifest | null; selectedLevel: string; setSelectedLevel: (level: string) => void; countsByLevel?: Record<string, number> }) {
   const levels = ["全部", ...(manifest?.levels.map((item) => item.level) || ["一级", "二级", "三级", "四级", "五级", "六级", "高等"])];
   return (
     <div className="category-row level-tabs">
       {levels.map((item) => (
         <button key={item} className={selectedLevel === item ? "active" : ""} type="button" onClick={() => setSelectedLevel(item)}>
-          {item}{item !== "全部" ? ` ${countsByLevel?.[item] ?? manifest?.levels.find((levelItem) => levelItem.level === item)?.count ?? ""}` : ""}
+          {hskLevelLabel(item, lang)}{item !== "全部" ? ` ${countsByLevel?.[item] ?? manifest?.levels.find((levelItem) => levelItem.level === item)?.count ?? ""}` : ""}
         </button>
       ))}
     </div>
@@ -1232,34 +1704,36 @@ function HanziStrokePanel({ character, lang, compact = false }: { character: str
     en: quizState === "complete" ? "Quiz complete" : quizState === "active" ? "Tracing" : "Ready",
     vi: quizState === "complete" ? "Hoàn thành" : quizState === "active" ? "Đang viết" : "Sẵn sàng",
   }[lang];
+  const t = copy[lang];
 
   return (
     <section className={compact ? "stroke-panel compact-stroke-panel" : "stroke-panel"}>
       <div className="stroke-panel-header">
         <div>
-          <span className="panel-kicker">笔画</span>
+          <span className="panel-kicker">{t.strokeLabel}</span>
         </div>
         <span className={`stroke-state ${quizState}`}>{stateLabel}</span>
       </div>
       <div className="writer-box" ref={targetRef} aria-label={`Stroke order practice for ${hanzi}`} />
-      {loadError && <p className="stroke-error">暂时无法加载这个字的笔画数据。</p>}
+      {loadError && <p className="stroke-error">{t.strokeLoadError}</p>}
       <div className="stroke-actions">
-        <button type="button" onClick={animate}><Play size={15} />{compact ? "动画" : "笔顺动画"}</button>
-        <button type="button" onClick={startQuiz}><PenLine size={15} />{compact ? "描红" : "描红练习"}</button>
-        <button type="button" onClick={reset}><RotateCcw size={15} />重置</button>
+        <button type="button" onClick={animate}><Play size={15} />{compact ? t.strokeAnimationShort : t.strokeAnimation}</button>
+        <button type="button" onClick={startQuiz}><PenLine size={15} />{compact ? t.tracingPracticeShort : t.tracingPractice}</button>
+        <button type="button" onClick={reset}><RotateCcw size={15} />{t.reset}</button>
       </div>
-      <p className="stroke-feedback">{compact ? `错笔 ${mistakes}` : `错笔 ${mistakes} 次 · 按正确笔顺在格子里书写`}</p>
+      <p className="stroke-feedback">{template(compact ? t.strokeFeedbackCompact : t.strokeFeedback, { count: mistakes })}</p>
     </section>
   );
 }
 
 function MultiStrokePanel({ text, lang }: { text: string; lang: Lang }) {
   const chars = hanziChars(text);
+  const t = copy[lang];
   if (!chars.length) return null;
   return (
     <section className="multi-stroke-panel">
       <div className="compact-section-title">
-        <strong>笔画</strong>
+        <strong>{t.strokeLabel}</strong>
         <span>{chars.length}</span>
       </div>
       <div className="multi-stroke-grid">
@@ -1269,7 +1743,7 @@ function MultiStrokePanel({ text, lang }: { text: string; lang: Lang }) {
   );
 }
 
-function CharactersPage({ lang, query, entries, manifest, loading, selectedLevel, setSelectedLevel, learningStore, onSetStatus, summary }: { lang: Lang; query: string; entries: HskDictionaryEntry[]; manifest: DictionaryManifest | null; loading: boolean; selectedLevel: string; setSelectedLevel: (level: string) => void; learningStore: LearningStore; onSetStatus: (key: string, status: LearningStatus) => void; summary?: ReactNode }) {
+function CharactersPage({ lang, query, entries, manifest, loading, selectedLevel, setSelectedLevel, learningStore, onSetStatus, enrichmentById, summary }: { lang: Lang; query: string; entries: HskDictionaryEntry[]; manifest: DictionaryManifest | null; loading: boolean; selectedLevel: string; setSelectedLevel: (level: string) => void; learningStore: LearningStore; onSetStatus: (key: string, status: LearningStatus) => void; enrichmentById: Record<string, DictionaryEnrichment>; summary?: ReactNode }) {
   const t = copy[lang];
   const characterEntries = useMemo(
     () =>
@@ -1286,6 +1760,7 @@ function CharactersPage({ lang, query, entries, manifest, loading, selectedLevel
   const relatedWords = activeEntry ? wordEntries.filter((entry) => containsHanziWord(entry, activeEntry.cleanEntry)).slice(0, 12) : [];
   const selectedKey = activeEntry ? statusKey("dictionary", activeEntry.id) : "";
   const selectedStatus = activeEntry ? learningStatusForKey(learningStore, selectedKey, activeEntry.status) : "new";
+  const activeEnrichment = activeEntry ? enrichmentById[activeEntry.id] : undefined;
   const pageCount = Math.max(1, Math.ceil(characterEntries.length / CHARACTER_PAGE_SIZE));
   const safePage = Math.min(page, pageCount);
   const pageStart = (safePage - 1) * CHARACTER_PAGE_SIZE;
@@ -1325,17 +1800,16 @@ function CharactersPage({ lang, query, entries, manifest, loading, selectedLevel
 
   return (
     <section className="learning-page">
-      <ModuleHeader title={t.characters} description={t.charactersDesc} progress={`${characterEntries.length} characters`} />
-      <HskLevelTabs manifest={manifest} selectedLevel={selectedLevel} setSelectedLevel={setSelectedLevel} countsByLevel={levelCounts} />
+      <HskLevelTabs lang={lang} manifest={manifest} selectedLevel={selectedLevel} setSelectedLevel={setSelectedLevel} countsByLevel={levelCounts} />
       <div className="learning-layout">
         <div className="dictionary-list-panel">
           <div className="pagination-bar">
-            <span>第 {safePage} / {pageCount} 页 · {characterEntries.length ? `${pageStart + 1}-${pageStart + visibleCharacters.length}` : "0"} / {characterEntries.length}</span>
+            <span>{pageRangeLabel(lang, safePage, pageCount, pageStart + 1, pageStart + visibleCharacters.length, characterEntries.length)}</span>
             <div>
-              <button type="button" onClick={() => setPage(1)} disabled={safePage === 1} aria-label="第一页"><SkipBack size={15} /></button>
-              <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={safePage === 1}>上一页</button>
-              <button type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={safePage === pageCount}>下一页</button>
-              <button type="button" onClick={() => setPage(pageCount)} disabled={safePage === pageCount} aria-label="最后一页"><SkipForward size={15} /></button>
+              <button type="button" onClick={() => setPage(1)} disabled={safePage === 1} aria-label={t.firstPage}><SkipBack size={15} /></button>
+              <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={safePage === 1}>{t.previousPage}</button>
+              <button type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={safePage === pageCount}>{t.nextPage}</button>
+              <button type="button" onClick={() => setPage(pageCount)} disabled={safePage === pageCount} aria-label={t.lastPage}><SkipForward size={15} /></button>
             </div>
           </div>
           <div className="learning-grid character-entry-grid">
@@ -1346,7 +1820,7 @@ function CharactersPage({ lang, query, entries, manifest, loading, selectedLevel
                 <button key={item.id} className={activeEntry.id === item.id ? "character-card active" : "character-card"} type="button" onClick={() => setSelected(item)}>
                   <strong>{item.entry}</strong>
                   <span>{item.pinyin}</span>
-                  <p>{item.hskLevel} · {item.partOfSpeech || "单字"}</p>
+                  <p>{hskLevelLabel(item.hskLevel, lang)} · {item.partOfSpeech || t.characterEntry}</p>
                   <small className={`status-pill ${normalizedItemStatus}`}>{statusLabels[normalizedItemStatus][lang]}</small>
                 </button>
               );
@@ -1359,25 +1833,27 @@ function CharactersPage({ lang, query, entries, manifest, loading, selectedLevel
             <div>
               <span className="panel-kicker">{t.characters}</span>
               <h3 className="big-character">{activeEntry.entry}</h3>
-              <p><strong>{activeEntry.pinyin}</strong> · {activeEntry.partOfSpeech || "未标注词性"}</p>
+              <p><strong>{activeEntry.pinyin}</strong> · {activeEntry.partOfSpeech || t.partOfSpeechUnknown}</p>
             </div>
             <span className={`status-pill ${normalizeStatus(selectedStatus)}`}>{statusLabels[normalizeStatus(selectedStatus)][lang]}</span>
           </div>
           <HanziStrokePanel character={activeEntry.cleanEntry} lang={lang} />
           <div className="compact-meta-grid">
             <div><span>HSK</span><strong>{activeEntry.hskLevel}</strong></div>
-            <div><span>序号</span><strong>{activeEntry.order}</strong></div>
-            <div><span>词形</span><strong>{displayDictionaryShape(activeEntry)}</strong></div>
+            <div><span>{t.order}</span><strong>{activeEntry.order}</strong></div>
+            <div><span>{t.entryShape}</span><strong>{displayDictionaryShape(activeEntry)}</strong></div>
           </div>
-          <button className="primary-action" type="button" onClick={() => void playPinyinAudio({ audioKey: activeEntry.pinyin, fallbackText: activeEntry.cleanEntry })}><Volume2 size={17} />播放</button>
+          <EnrichmentPanel lang={lang} enrichment={activeEnrichment} />
+          <ComponentRelationMiniGraph entry={activeEntry} enrichment={activeEnrichment} lang={lang} />
+          <button className="primary-action" type="button" onClick={() => void playPinyinAudio({ audioKey: activeEntry.pinyin, fallbackText: activeEntry.cleanEntry })}><Volume2 size={17} />{t.playAudio}</button>
           <div className="detail-action-grid detail-status-grid">
-            <button type="button" onClick={() => onSetStatus(selectedKey, "mastered")}><CheckCircle2 size={16} />已掌握</button>
-            <button type="button" onClick={() => onSetStatus(selectedKey, "difficult")}><Flag size={16} />易错</button>
+            <button type="button" onClick={() => onSetStatus(selectedKey, "mastered")}><CheckCircle2 size={16} />{t.markMastered}</button>
+            <button type="button" onClick={() => onSetStatus(selectedKey, "difficult")}><Flag size={16} />{t.markHard}</button>
           </div>
-          <button className="secondary-learning-action" type="button" onClick={() => onSetStatus(selectedKey, "learning")}><BookOpen size={16} />恢复学习中</button>
+          <button className="secondary-learning-action" type="button" onClick={() => onSetStatus(selectedKey, "learning")}><BookOpen size={16} />{t.markLearning}</button>
           <div className="compact-section">
             <div className="compact-section-title">
-              <strong>相关词语</strong>
+              <strong>{t.relatedWords}</strong>
               <span>{relatedWords.length}</span>
             </div>
             <div className="practice-list">
@@ -1388,13 +1864,487 @@ function CharactersPage({ lang, query, entries, manifest, loading, selectedLevel
                     <span>{word.pinyin}</span>
                   </button>
                 ))
-                : <button type="button">暂无同级词语</button>}
+                : <button type="button">{t.noRelatedWords}</button>}
             </div>
           </div>
         </aside>
       </div>
     </section>
   );
+}
+
+type GraphNode = {
+  id: string;
+  label: string;
+  sublabel?: string;
+  kind: "center" | "group" | "word";
+  x: number;
+  y: number;
+  word?: HskDictionaryEntry;
+  count?: number;
+  level?: string;
+};
+
+type GraphNodePosition = {
+  x: number;
+  y: number;
+};
+
+function groupWordsByLevel(words: HskDictionaryEntry[]) {
+  const groups = new Map<string, HskDictionaryEntry[]>();
+  words.forEach((word) => {
+    const group = groups.get(word.hskLevel) || [];
+    group.push(word);
+    groups.set(word.hskLevel, group);
+  });
+  return Array.from(groups.entries()).sort((a, b) => hskLevelOrder(a[0]) - hskLevelOrder(b[0]));
+}
+
+function hskLevelOrder(level: string) {
+  return hskLevelKeys.indexOf(level) === -1 ? 999 : hskLevelKeys.indexOf(level);
+}
+
+function createGraphNodes(character: string, words: HskDictionaryEntry[], expandedLevel: string | null): GraphNode[] {
+  const centerX = 360;
+  const centerY = 260;
+  const levelGroups = groupWordsByLevel(words);
+  const nodes: GraphNode[] = [{ id: `char:${character}`, label: character || "-", kind: "center", x: centerX, y: centerY, count: words.length }];
+  const ringRadius = 180;
+  levelGroups.forEach(([level, levelWords], index) => {
+    const angle = (Math.PI * 2 * index) / Math.max(levelGroups.length, 1) - Math.PI / 2;
+    nodes.push({
+      id: `level:${level}`,
+      label: level,
+      sublabel: `${levelWords.length} 词`,
+      kind: "group",
+      x: centerX + Math.cos(angle) * ringRadius,
+      y: centerY + Math.sin(angle) * ringRadius,
+      count: levelWords.length,
+      level,
+    });
+  });
+  if (expandedLevel) {
+    const expandedWords = levelGroups.find(([level]) => level === expandedLevel)?.[1] || [];
+    const visibleWords = expandedWords.slice(0, 48);
+    const wordRadius = 270;
+    visibleWords.forEach((word, index) => {
+      const angle = (Math.PI * 2 * index) / Math.max(visibleWords.length, 1) - Math.PI / 2;
+      nodes.push({
+        id: `word:${word.id}`,
+        label: word.cleanEntry,
+        sublabel: word.pinyin,
+        kind: "word",
+        x: centerX + Math.cos(angle) * wordRadius,
+        y: centerY + Math.sin(angle) * wordRadius,
+        word,
+        level: word.hskLevel,
+      });
+    });
+  }
+  return nodes;
+}
+
+function CharacterGraphCard({ character, words, lang, onOpen }: { character: string; words: HskDictionaryEntry[]; lang: Lang; onOpen: () => void }) {
+  const levelGroups = groupWordsByLevel(words);
+  const text = {
+    kicker: lang === "zh" ? "关系图谱" : "Word Network",
+    title: lang === "zh" ? `${character || "-"} 的词语网络` : `HSK word network for ${character || "-"}`,
+    description: lang === "zh" ? "从当前汉字出发，按 HSK 等级展开关联词。" : "Start from this character and expand related words by HSK level.",
+    related: lang === "zh" ? "关联词" : "related words",
+    levels: lang === "zh" ? `${levelGroups.length} 个等级` : `${levelGroups.length} levels`,
+    open: lang === "zh" ? "打开图谱" : "Open Network",
+  };
+  return (
+    <section className="graph-entry-card">
+      <div>
+        <span className="panel-kicker">{text.kicker}</span>
+        <h4>{text.title}</h4>
+        <p>{text.description}</p>
+      </div>
+      <div className="graph-entry-stats">
+        <strong>{words.length}</strong>
+        <span>{text.related}</span>
+        <em>{text.levels}</em>
+      </div>
+      <button type="button" onClick={onOpen}><Target size={16} />{text.open}</button>
+    </section>
+  );
+}
+
+function CharacterGraphModal({ character, words, lang, open, onClose }: { character: string; words: HskDictionaryEntry[]; lang: Lang; open: boolean; onClose: () => void }) {
+  const [expandedLevel, setExpandedLevel] = useState<string | null>(null);
+  const [selectedWord, setSelectedWord] = useState<HskDictionaryEntry | null>(null);
+  const [wordPage, setWordPage] = useState(1);
+  const [nodePositions, setNodePositions] = useState<Record<string, GraphNodePosition>>({});
+  const [draggingNodeId, setDraggingNodeId] = useState<string | null>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const dragOffsetRef = useRef<GraphNodePosition>({ x: 0, y: 0 });
+  const dragMovedRef = useRef(false);
+  const levelGroups = useMemo(() => groupWordsByLevel(words), [words]);
+  const baseNodes = useMemo(() => createGraphNodes(character, words, expandedLevel), [character, expandedLevel, words]);
+  const nodes = useMemo(
+    () => baseNodes.map((node) => {
+      const moved = nodePositions[node.id];
+      return moved ? { ...node, x: moved.x, y: moved.y } : node;
+    }),
+    [baseNodes, nodePositions],
+  );
+  const centerNode = nodes.find((node) => node.kind === "center") || { x: 360, y: 260 };
+  const expandedWords = expandedLevel ? levelGroups.find(([level]) => level === expandedLevel)?.[1] || [] : [];
+  const selected = selectedWord || expandedWords[0] || words[0] || null;
+  const graphWords = expandedWords.length ? expandedWords : words;
+  const wordPageCount = Math.max(1, Math.ceil(graphWords.length / GRAPH_WORD_PAGE_SIZE));
+  const safeWordPage = Math.min(wordPage, wordPageCount);
+  const wordPageStart = (safeWordPage - 1) * GRAPH_WORD_PAGE_SIZE;
+  const visibleGraphWords = graphWords.slice(wordPageStart, wordPageStart + GRAPH_WORD_PAGE_SIZE);
+
+  useEffect(() => {
+    if (!open) return;
+    setExpandedLevel(levelGroups[0]?.[0] || null);
+    setSelectedWord(null);
+    setWordPage(1);
+    setNodePositions({});
+  }, [character, levelGroups, open]);
+
+  useEffect(() => {
+    setWordPage(1);
+    setDraggingNodeId(null);
+  }, [expandedLevel]);
+
+  useEffect(() => {
+    if (!open || typeof document === "undefined") return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open]);
+
+  if (!open) return null;
+  const text = {
+    graph: lang === "zh" ? "关系图谱" : "Word Network",
+    modalTitle: lang === "zh" ? `${character} 的 HSK 词语网络` : `HSK word network for ${character}`,
+    modalDescription: lang === "zh" ? `${words.length} 个词语包含这个汉字。先按等级聚合，点击等级展开词语节点。` : `${words.length} words contain this character. Start with HSK levels, then open a level to explore word nodes.`,
+    export: lang === "zh" ? "导出图谱为 PNG" : "Export network as PNG",
+    close: lang === "zh" ? "关闭图谱" : "Close network",
+    canvas: lang === "zh" ? `${character} 关系图谱画布` : `${character} word network canvas`,
+    word: lang === "zh" ? "词语" : "word",
+    index: lang === "zh" ? "序号" : "Index",
+    components: lang === "zh" ? "拆字" : "Components",
+    playAudio: lang === "zh" ? "播放音频" : "Play audio",
+    levelWords: lang === "zh" ? "词语" : "words",
+    relatedWords: lang === "zh" ? "关联词语" : "Related words",
+    page: lang === "zh" ? "第" : "Page",
+    of: lang === "zh" ? "/" : "of",
+    firstPage: lang === "zh" ? "第一页" : "First page",
+    previousPage: lang === "zh" ? "上一页" : "Previous",
+    nextPage: lang === "zh" ? "下一页" : "Next",
+    lastPage: lang === "zh" ? "最后一页" : "Last page",
+    fullListHint: lang === "zh" ? "画布保留重点节点，完整关联词可在这里翻页浏览。" : "The canvas keeps the key nodes; browse the full related-word list here.",
+  };
+
+  const pointFromEvent = (event: PointerEvent) => {
+    const svg = svgRef.current;
+    const matrix = svg?.getScreenCTM();
+    if (!svg || !matrix) return null;
+    const point = svg.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
+    const transformed = point.matrixTransform(matrix.inverse());
+    return {
+      x: Math.min(670, Math.max(50, transformed.x)),
+      y: Math.min(470, Math.max(50, transformed.y)),
+    };
+  };
+
+  const beginNodeDrag = (event: PointerEvent<SVGGElement>, node: GraphNode) => {
+    if (event.button !== 0) return;
+    const point = pointFromEvent(event);
+    if (!point) return;
+    dragOffsetRef.current = { x: point.x - node.x, y: point.y - node.y };
+    dragMovedRef.current = false;
+    setDraggingNodeId(node.id);
+  };
+
+  const moveNode = (event: PointerEvent<SVGSVGElement>) => {
+    if (!draggingNodeId) return;
+    const point = pointFromEvent(event);
+    if (!point) return;
+    const next = {
+      x: Math.min(670, Math.max(50, point.x - dragOffsetRef.current.x)),
+      y: Math.min(470, Math.max(50, point.y - dragOffsetRef.current.y)),
+    };
+    setNodePositions((current) => {
+      const previous = current[draggingNodeId];
+      if (!previous || Math.abs(previous.x - next.x) > 1 || Math.abs(previous.y - next.y) > 1) {
+        dragMovedRef.current = true;
+      }
+      return { ...current, [draggingNodeId]: next };
+    });
+  };
+
+  const endNodeDrag = () => {
+    setDraggingNodeId(null);
+  };
+
+  const exportGraphImage = () => {
+    if (typeof document === "undefined") return;
+    const scale = 2;
+    const width = 1200;
+    const height = 860;
+    const titleHeight = 58;
+    const padding = 42;
+    const canvas = document.createElement("canvas");
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    const context = canvas.getContext("2d");
+    if (!context) return;
+
+    context.scale(scale, scale);
+    context.fillStyle = "#fbfdff";
+    context.fillRect(0, 0, width, height);
+    context.strokeStyle = "#eef2f7";
+    context.lineWidth = 1;
+    for (let x = 0; x <= width; x += 32) {
+      context.beginPath();
+      context.moveTo(x, titleHeight);
+      context.lineTo(x, height);
+      context.stroke();
+    }
+    for (let y = titleHeight; y <= height; y += 32) {
+      context.beginPath();
+      context.moveTo(0, y);
+      context.lineTo(width, y);
+      context.stroke();
+    }
+
+    const roundRect = (x: number, y: number, w: number, h: number, radius: number) => {
+      context.beginPath();
+      context.moveTo(x + radius, y);
+      context.lineTo(x + w - radius, y);
+      context.quadraticCurveTo(x + w, y, x + w, y + radius);
+      context.lineTo(x + w, y + h - radius);
+      context.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+      context.lineTo(x + radius, y + h);
+      context.quadraticCurveTo(x, y + h, x, y + h - radius);
+      context.lineTo(x, y + radius);
+      context.quadraticCurveTo(x, y, x + radius, y);
+      context.closePath();
+    };
+
+    const nodeSize = (node: GraphNode) => {
+      if (node.kind === "center") return { width: 72, height: 72, radius: 36 };
+      return { width: 104, height: 46, radius: 23 };
+    };
+    const graphBounds = nodes.reduce(
+      (bounds, node) => {
+        const size = nodeSize(node);
+        return {
+          minX: Math.min(bounds.minX, node.x - size.width / 2),
+          minY: Math.min(bounds.minY, node.y - size.height / 2),
+          maxX: Math.max(bounds.maxX, node.x + size.width / 2),
+          maxY: Math.max(bounds.maxY, node.y + size.height / 2),
+        };
+      },
+      { minX: Number.POSITIVE_INFINITY, minY: Number.POSITIVE_INFINITY, maxX: Number.NEGATIVE_INFINITY, maxY: Number.NEGATIVE_INFINITY },
+    );
+    const graphWidth = graphBounds.maxX - graphBounds.minX || 1;
+    const graphHeight = graphBounds.maxY - graphBounds.minY || 1;
+    const targetWidth = width - padding * 2;
+    const targetHeight = height - titleHeight - padding * 2;
+    const fitScale = Math.min(targetWidth / graphWidth, targetHeight / graphHeight);
+    const offsetX = padding + (targetWidth - graphWidth * fitScale) / 2 - graphBounds.minX * fitScale;
+    const offsetY = titleHeight + padding + (targetHeight - graphHeight * fitScale) / 2 - graphBounds.minY * fitScale;
+    const project = (point: GraphNodePosition) => ({
+      x: point.x * fitScale + offsetX,
+      y: point.y * fitScale + offsetY,
+    });
+    const projectedCenter = project(centerNode);
+
+    context.fillStyle = "#344050";
+    context.textAlign = "left";
+    context.textBaseline = "alphabetic";
+    context.font = "700 20px Inter, system-ui, sans-serif";
+    context.fillText(`XinChao Chinese · ${character} ${text.graph}`, padding, 34);
+    context.fillStyle = "#667085";
+    context.font = "700 12px Inter, system-ui, sans-serif";
+    context.fillText(lang === "zh" ? `${words.length} 个 HSK 词语 · 当前展开 ${expandedLevel || "全部"}` : `${words.length} HSK words · Current level ${expandedLevel || "All"}`, padding, 52);
+
+    context.lineWidth = 2;
+    nodes.filter((node) => node.kind !== "center").forEach((node) => {
+      const projectedNode = project(node);
+      context.beginPath();
+      context.moveTo(projectedCenter.x, projectedCenter.y);
+      context.lineTo(projectedNode.x, projectedNode.y);
+      context.strokeStyle = node.kind === "group" ? "#8b5cf6" : "#94a3b8";
+      context.setLineDash(node.kind === "group" ? [6, 5] : []);
+      context.stroke();
+    });
+    context.setLineDash([]);
+
+    nodes.forEach((node) => {
+      const isCenter = node.kind === "center";
+      const projectedNode = project(node);
+      const size = nodeSize(node);
+      const w = size.width * fitScale;
+      const h = size.height * fitScale;
+      const x = projectedNode.x - w / 2;
+      const y = projectedNode.y - h / 2;
+      const active = expandedLevel === node.level;
+      context.lineWidth = isCenter ? 2.5 : 2;
+      context.fillStyle = isCenter || active ? "#f5f3ff" : node.kind === "group" ? "#f0fdf4" : "#eff6ff";
+      context.strokeStyle = isCenter || active ? "#8b5cf6" : node.kind === "group" ? "#22c55e" : "#60a5fa";
+      if (isCenter) {
+        context.beginPath();
+        context.arc(projectedNode.x, projectedNode.y, size.radius * fitScale, 0, Math.PI * 2);
+        context.fill();
+        context.stroke();
+      } else {
+        roundRect(x, y, w, h, Math.min(24, h / 2));
+        context.fill();
+        context.stroke();
+      }
+      context.fillStyle = isCenter || active ? "#4c1d95" : node.kind === "group" ? "#166534" : "#1d4ed8";
+      context.textAlign = "center";
+      context.textBaseline = "middle";
+      context.font = isCenter ? `${Math.max(22, 30 * fitScale)}px Inter, system-ui, sans-serif` : `700 ${Math.max(12, 16 * fitScale)}px Inter, system-ui, sans-serif`;
+      context.fillText(node.label, projectedNode.x, projectedNode.y - (node.sublabel ? 7 * fitScale : 0), w - 12);
+      if (node.sublabel) {
+        context.fillStyle = "#667085";
+        context.font = `700 ${Math.max(9, 10 * fitScale)}px Inter, system-ui, sans-serif`;
+        context.fillText(node.sublabel, projectedNode.x, projectedNode.y + 13 * fitScale, w - 12);
+      }
+    });
+
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.download = `xinchao-${character || "character"}-graph.png`;
+      link.href = url;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 0);
+    }, "image/png");
+  };
+
+  const modal = (
+    <div className="graph-modal-backdrop" role="dialog" aria-modal="true" aria-label={`${character} ${text.graph}`} onClick={onClose}>
+      <section className="graph-modal" onClick={(event) => event.stopPropagation()}>
+        <header className="graph-modal-header">
+          <div>
+            <span className="panel-kicker">{text.graph}</span>
+            <h3>{text.modalTitle}</h3>
+            <p>{text.modalDescription}</p>
+          </div>
+          <div className="graph-modal-actions">
+            <button type="button" onClick={exportGraphImage} aria-label={text.export}><Download size={17} /></button>
+            <button type="button" onClick={onClose} aria-label={text.close}><X size={18} /></button>
+          </div>
+        </header>
+
+        <div className="graph-modal-body">
+          <div className="graph-canvas">
+            <svg
+              ref={svgRef}
+              viewBox="0 0 720 520"
+              role="img"
+              aria-label={text.canvas}
+              onPointerMove={moveNode}
+              onPointerUp={endNodeDrag}
+              onPointerLeave={endNodeDrag}
+            >
+              {nodes.filter((node) => node.kind !== "center").map((node) => (
+                <line
+                  key={`edge-${node.id}`}
+                  x1={centerNode.x}
+                  y1={centerNode.y}
+                  x2={node.x}
+                  y2={node.y}
+                  className={node.kind === "group" ? "graph-edge group-edge" : "graph-edge word-edge"}
+                />
+              ))}
+              {nodes.map((node) => (
+                <g key={node.id} transform={`translate(${node.x}, ${node.y})`} onPointerDown={(event) => beginNodeDrag(event, node)}>
+                  <foreignObject x={node.kind === "center" ? -44 : -62} y={node.kind === "center" ? -44 : -28} width={node.kind === "center" ? 88 : 124} height={node.kind === "center" ? 88 : 56}>
+                    <button
+                      className={`graph-node ${node.kind} ${expandedLevel === node.level ? "active" : ""} ${draggingNodeId === node.id ? "dragging" : ""}`}
+                      type="button"
+                      onClick={() => {
+                        if (dragMovedRef.current) {
+                          dragMovedRef.current = false;
+                          return;
+                        }
+                        if (node.kind === "group") {
+                          setExpandedLevel(node.level || null);
+                          setSelectedWord(null);
+                        }
+                        if (node.kind === "word" && node.word) setSelectedWord(node.word);
+                      }}
+                    >
+                      <span>{node.label}</span>
+                      {node.sublabel && <small>{node.sublabel}</small>}
+                    </button>
+                  </foreignObject>
+                </g>
+              ))}
+            </svg>
+          </div>
+
+          <aside className="graph-side-panel">
+            <div className="graph-level-tabs">
+              {levelGroups.map(([level, levelWords]) => (
+                <button key={level} className={expandedLevel === level ? "active" : ""} type="button" onClick={() => { setExpandedLevel(level); setSelectedWord(null); setWordPage(1); }}>
+                  {level}<span>{levelWords.length}</span>
+                </button>
+              ))}
+            </div>
+            {selected && (
+              <div className="graph-word-detail">
+                <span className="panel-kicker">{selected.hskLevel} · {selected.partOfSpeech || text.word}</span>
+                <h4>{selected.entry}</h4>
+                <p>{selected.pinyin}</p>
+                <div className="compact-meta-grid">
+                  <div><span>HSK</span><strong>{selected.hskLevel}</strong></div>
+                  <div><span>{text.index}</span><strong>{selected.order}</strong></div>
+                  <div><span>{text.components}</span><strong>{hanziChars(selected.cleanEntry).join(" + ")}</strong></div>
+                </div>
+                <button className="primary-action" type="button" onClick={() => void playPinyinAudio({ audioKey: selected.pinyin, fallbackText: selected.cleanEntry, allowFinalFallback: true })}>
+                  <Volume2 size={17} />{text.playAudio}
+                </button>
+              </div>
+            )}
+            <div className="graph-word-list">
+              <strong>{expandedLevel ? `${expandedLevel} ${text.levelWords}` : text.relatedWords}</strong>
+              {graphWords.length > GRAPH_WORD_PAGE_SIZE && (
+                <div className="graph-word-pagination">
+                  <span>{lang === "zh" ? `第 ${safeWordPage} / ${wordPageCount} 页` : `${text.page} ${safeWordPage} ${text.of} ${wordPageCount}`} · {wordPageStart + 1}-{wordPageStart + visibleGraphWords.length} / {graphWords.length}</span>
+                  <div>
+                    <button type="button" onClick={() => setWordPage(1)} disabled={safeWordPage === 1} aria-label={text.firstPage}><SkipBack size={14} /></button>
+                    <button type="button" onClick={() => setWordPage((current) => Math.max(1, current - 1))} disabled={safeWordPage === 1}>{text.previousPage}</button>
+                    <button type="button" onClick={() => setWordPage((current) => Math.min(wordPageCount, current + 1))} disabled={safeWordPage === wordPageCount}>{text.nextPage}</button>
+                    <button type="button" onClick={() => setWordPage(wordPageCount)} disabled={safeWordPage === wordPageCount} aria-label={text.lastPage}><SkipForward size={14} /></button>
+                  </div>
+                </div>
+              )}
+              <div>
+                {visibleGraphWords.map((word) => (
+                  <button key={word.id} className={selected?.id === word.id ? "active" : ""} type="button" onClick={() => setSelectedWord(word)}>
+                    <span>{word.entry}</span>
+                    <small>{word.pinyin}</small>
+                  </button>
+                ))}
+              </div>
+              {graphWords.length > GRAPH_WORD_PAGE_SIZE && <p>{text.fullListHint}</p>}
+            </div>
+          </aside>
+        </div>
+      </section>
+    </div>
+  );
+
+  return typeof document === "undefined" ? modal : createPortal(modal, document.body);
 }
 
 function CharacterWordsPage({ lang, query, entries, manifest, loading, selectedLevel, setSelectedLevel, learningStore, onSetStatus, summary }: { lang: Lang; query: string; entries: HskDictionaryEntry[]; manifest: DictionaryManifest | null; loading: boolean; selectedLevel: string; setSelectedLevel: (level: string) => void; learningStore: LearningStore; onSetStatus: (key: string, status: LearningStatus) => void; summary?: ReactNode }) {
@@ -1415,6 +2365,7 @@ function CharacterWordsPage({ lang, query, entries, manifest, loading, selectedL
   const [selected, setSelected] = useState("");
   const [page, setPage] = useState(1);
   const [relatedPage, setRelatedPage] = useState(1);
+  const [graphOpen, setGraphOpen] = useState(false);
   const activeCharacter = selected && charactersFromEntries.some((item) => item.character === selected) ? selected : charactersFromEntries[0]?.character || "";
   const pageCount = Math.max(1, Math.ceil(charactersFromEntries.length / CHARACTER_PAGE_SIZE));
   const safePage = Math.min(page, pageCount);
@@ -1462,24 +2413,23 @@ function CharacterWordsPage({ lang, query, entries, manifest, loading, selectedL
 
   return (
     <section className="learning-page">
-      <ModuleHeader title={t.characterWords} description={t.characterWordsDesc} progress={`${charactersFromEntries.length} characters`} />
-      <HskLevelTabs manifest={manifest} selectedLevel={selectedLevel} setSelectedLevel={setSelectedLevel} countsByLevel={levelCounts} />
+      <HskLevelTabs lang={lang} manifest={manifest} selectedLevel={selectedLevel} setSelectedLevel={setSelectedLevel} countsByLevel={levelCounts} />
       <div className="learning-layout">
         <div className="dictionary-list-panel">
           <div className="pagination-bar">
-            <span>第 {safePage} / {pageCount} 页 · {charactersFromEntries.length ? `${pageStart + 1}-${pageStart + visibleCharacters.length}` : "0"} / {charactersFromEntries.length}</span>
+            <span>{pageRangeLabel(lang, safePage, pageCount, pageStart + 1, pageStart + visibleCharacters.length, charactersFromEntries.length)}</span>
             <div>
-              <button type="button" onClick={() => setPage(1)} disabled={safePage === 1} aria-label="第一页"><SkipBack size={15} /></button>
-              <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={safePage === 1}>上一页</button>
-              <button type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={safePage === pageCount}>下一页</button>
-              <button type="button" onClick={() => setPage(pageCount)} disabled={safePage === pageCount} aria-label="最后一页"><SkipForward size={15} /></button>
+              <button type="button" onClick={() => setPage(1)} disabled={safePage === 1} aria-label={t.firstPage}><SkipBack size={15} /></button>
+              <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={safePage === 1}>{t.previousPage}</button>
+              <button type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={safePage === pageCount}>{t.nextPage}</button>
+              <button type="button" onClick={() => setPage(pageCount)} disabled={safePage === pageCount} aria-label={t.lastPage}><SkipForward size={15} /></button>
             </div>
           </div>
           <div className="learning-grid character-entry-grid">
             {visibleCharacters.map((item) => (
               <button key={item.character} className={activeCharacter === item.character ? "character-card active" : "character-card"} type="button" onClick={() => setSelected(item.character)}>
                 <strong>{item.character}</strong>
-                <span>{item.count} 词</span>
+                <span>{template(t.wordCount, { count: item.count })}</span>
               </button>
             ))}
           </div>
@@ -1488,15 +2438,15 @@ function CharacterWordsPage({ lang, query, entries, manifest, loading, selectedL
           {summary}
           <span className="panel-kicker">{t.characterWords}</span>
           <h3 className="big-character">{activeCharacter || "-"}</h3>
-          <p>{relatedWords.length} 个 HSK 词语包含这个汉字</p>
+          <p>{template(t.hskWordsContain, { count: relatedWords.length })}</p>
           {relatedWords.length > RELATED_WORD_PAGE_SIZE && (
             <div className="pagination-bar compact-pagination">
-              <span>第 {safeRelatedPage} / {relatedPageCount} 页 · {relatedPageStart + 1}-{relatedPageStart + visibleRelatedWords.length} / {relatedWords.length}</span>
+              <span>{pageRangeLabel(lang, safeRelatedPage, relatedPageCount, relatedPageStart + 1, relatedPageStart + visibleRelatedWords.length, relatedWords.length)}</span>
               <div>
-                <button type="button" onClick={() => setRelatedPage(1)} disabled={safeRelatedPage === 1} aria-label="第一页"><SkipBack size={14} /></button>
-                <button type="button" onClick={() => setRelatedPage((current) => Math.max(1, current - 1))} disabled={safeRelatedPage === 1}>上一页</button>
-                <button type="button" onClick={() => setRelatedPage((current) => Math.min(relatedPageCount, current + 1))} disabled={safeRelatedPage === relatedPageCount}>下一页</button>
-                <button type="button" onClick={() => setRelatedPage(relatedPageCount)} disabled={safeRelatedPage === relatedPageCount} aria-label="最后一页"><SkipForward size={14} /></button>
+                <button type="button" onClick={() => setRelatedPage(1)} disabled={safeRelatedPage === 1} aria-label={t.firstPage}><SkipBack size={14} /></button>
+                <button type="button" onClick={() => setRelatedPage((current) => Math.max(1, current - 1))} disabled={safeRelatedPage === 1}>{t.previousPage}</button>
+                <button type="button" onClick={() => setRelatedPage((current) => Math.min(relatedPageCount, current + 1))} disabled={safeRelatedPage === relatedPageCount}>{t.nextPage}</button>
+                <button type="button" onClick={() => setRelatedPage(relatedPageCount)} disabled={safeRelatedPage === relatedPageCount} aria-label={t.lastPage}><SkipForward size={14} /></button>
               </div>
             </div>
           )}
@@ -1508,6 +2458,8 @@ function CharacterWordsPage({ lang, query, entries, manifest, loading, selectedL
               </button>
             ))}
           </div>
+          <CharacterGraphCard character={activeCharacter} words={relatedWords} lang={lang} onOpen={() => setGraphOpen(true)} />
+          <CharacterGraphModal character={activeCharacter} words={relatedWords} lang={lang} open={graphOpen} onClose={() => setGraphOpen(false)} />
         </aside>
       </div>
     </section>
@@ -1524,7 +2476,6 @@ function ReservedModulePage({ lang, module }: { lang: Lang; module: Module }) {
   };
   return (
     <section className="learning-page">
-      <ModuleHeader title={titleMap[module] || t.moduleGoal} description={descMap[module] || t.reserved} progress="Reserved" />
       <section className="reserved-panel module-reserved-panel">
         <div className="reserved-icon">{moduleIcon(module, 28)}</div>
         <h2>{titleMap[module] || t.moduleGoal}</h2>
@@ -1542,7 +2493,100 @@ function displayDictionaryShape(entry: HskDictionaryEntry) {
     .replace(/[（）()]/g, "");
 }
 
-function DictionaryPage({ lang, query, entries, manifest, loading, selectedLevel, setSelectedLevel, learningStore, onSetStatus, summary }: { lang: Lang; query: string; entries: HskDictionaryEntry[]; manifest: DictionaryManifest | null; loading: boolean; selectedLevel: string; setSelectedLevel: (level: string) => void; learningStore: LearningStore; onSetStatus: (key: string, status: LearningStatus) => void; summary?: ReactNode }) {
+function decompositionLabel(value?: string) {
+  if (!value) return "";
+  return value
+    .replace(/？/g, "?")
+    .replace(/⿰/g, "左右 ")
+    .replace(/⿱/g, "上下 ")
+    .replace(/⿲/g, "左中右 ")
+    .replace(/⿳/g, "上中下 ")
+    .replace(/⿴/g, "全包围 ")
+    .replace(/⿵/g, "上三包围 ")
+    .replace(/⿶/g, "下三包围 ")
+    .replace(/⿷/g, "左三包围 ")
+    .replace(/⿸/g, "左上包围 ")
+    .replace(/⿹/g, "右上包围 ")
+    .replace(/⿺/g, "左下包围 ")
+    .replace(/⿻/g, "穿插 ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function EnrichmentPanel({ lang, enrichment }: { lang: Lang; enrichment?: DictionaryEnrichment }) {
+  const t = copy[lang];
+  const hasMeaning = !!enrichment?.english?.length;
+  const hasMeta = !!(enrichment?.traditional || enrichment?.classifiers?.length || enrichment?.strokeCount || enrichment?.radical || enrichment?.structure || enrichment?.components?.length || enrichment?.decomposition);
+  const hasExamples = !!enrichment?.examples?.length;
+  if (!hasMeaning && !hasMeta && !hasExamples) return null;
+
+  return (
+    <section className="enrichment-panel">
+      {hasMeaning && (
+        <div className="enrichment-block">
+          <span>{t.englishDefinition}</span>
+          <div className="definition-list">
+            {enrichment.english!.map((meaning) => <p key={meaning}>{meaning}</p>)}
+          </div>
+        </div>
+      )}
+      {hasMeta && (
+        <div className="enrichment-meta-grid">
+          {enrichment.traditional && <div><span>{t.traditionalForm}</span><strong>{enrichment.traditional}</strong></div>}
+          {enrichment.classifiers?.length ? <div><span>{t.classifiers}</span><strong>{enrichment.classifiers.join(" / ")}</strong></div> : null}
+          {enrichment.strokeCount && <div><span>{t.strokeCount}</span><strong>{enrichment.strokeCount}</strong></div>}
+          {enrichment.radical && <div><span>{t.radical}</span><strong>{enrichment.radical}</strong></div>}
+          {enrichment.structure && <div><span>{t.structure}</span><strong>{enrichment.structure}</strong></div>}
+          {enrichment.components?.length ? (
+            <div className="components-meta-cell">
+              <span>{t.components}</span>
+              <strong>{enrichment.components.join(" ")}</strong>
+            </div>
+          ) : null}
+          {enrichment.decomposition && <div><span>{t.decomposition}</span><strong>{decompositionLabel(enrichment.decomposition)}</strong></div>}
+        </div>
+      )}
+      {hasExamples && (
+        <div className="enrichment-block">
+          <span>{t.examples}</span>
+          <div className="example-list">
+            {enrichment.examples!.map((example) => (
+              <div key={`${example.zh}-${example.en}`} className="example-item">
+                <strong>{example.zh}</strong>
+                {example.pinyin && <small>{example.pinyin}</small>}
+                <p>{example.en}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function ComponentRelationMiniGraph({ entry, enrichment, lang }: { entry: HskDictionaryEntry; enrichment?: DictionaryEnrichment; lang: Lang }) {
+  const t = copy[lang];
+  const components = enrichment?.components || [];
+  if (entry.type !== "character" || !components.length) return null;
+  return (
+    <section className="component-graph-mini" aria-label={`${entry.cleanEntry} ${t.components}`}>
+      <div className="compact-section-title">
+        <strong>{t.components}</strong>
+        <span>{components.length}</span>
+      </div>
+      <div className="component-graph-body">
+        <div className="component-center-node">{entry.cleanEntry}</div>
+        <div className="component-node-list">
+          {components.map((component) => (
+            <span key={component} className="component-node">{component}</span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function DictionaryPage({ lang, query, entries, manifest, loading, selectedLevel, setSelectedLevel, learningStore, onSetStatus, enrichmentById, summary }: { lang: Lang; query: string; entries: HskDictionaryEntry[]; manifest: DictionaryManifest | null; loading: boolean; selectedLevel: string; setSelectedLevel: (level: string) => void; learningStore: LearningStore; onSetStatus: (key: string, status: LearningStatus) => void; enrichmentById: Record<string, DictionaryEnrichment>; summary?: ReactNode }) {
   const t = copy[lang];
   const [selected, setSelected] = useState<HskDictionaryEntry | null>(null);
   const [page, setPage] = useState(1);
@@ -1561,6 +2605,7 @@ function DictionaryPage({ lang, query, entries, manifest, loading, selectedLevel
   const activeEntry = selected && visibleEntries.some((entry) => entry.id === selected.id) ? selected : visibleEntries[0] || null;
   const selectedKey = activeEntry ? statusKey("dictionary", activeEntry.id) : "";
   const selectedStatus = activeEntry ? learningStatusForKey(learningStore, selectedKey, activeEntry.status) : "new";
+  const activeEnrichment = activeEntry ? enrichmentById[activeEntry.id] : undefined;
 
   useEffect(() => {
     setPage(1);
@@ -1596,17 +2641,16 @@ function DictionaryPage({ lang, query, entries, manifest, loading, selectedLevel
 
   return (
     <section className="learning-page">
-      <ModuleHeader title={t.vocabulary} description={t.dictionaryDesc} progress={`${filteredEntries.length} words`} />
-      <HskLevelTabs manifest={manifest} selectedLevel={selectedLevel} setSelectedLevel={setSelectedLevel} countsByLevel={levelCounts} />
+      <HskLevelTabs lang={lang} manifest={manifest} selectedLevel={selectedLevel} setSelectedLevel={setSelectedLevel} countsByLevel={levelCounts} />
       <div className="learning-layout">
         <div className="dictionary-list-panel">
           <div className="pagination-bar">
-            <span>第 {safePage} / {pageCount} 页 · {filteredEntries.length ? `${pageStart + 1}-${pageStart + visibleEntries.length}` : "0"} / {filteredEntries.length}</span>
+            <span>{pageRangeLabel(lang, safePage, pageCount, pageStart + 1, pageStart + visibleEntries.length, filteredEntries.length)}</span>
             <div>
-              <button type="button" onClick={() => setPage(1)} disabled={safePage === 1} aria-label="第一页"><SkipBack size={15} /></button>
-              <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={safePage === 1}>上一页</button>
-              <button type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={safePage === pageCount}>下一页</button>
-              <button type="button" onClick={() => setPage(pageCount)} disabled={safePage === pageCount} aria-label="最后一页"><SkipForward size={15} /></button>
+              <button type="button" onClick={() => setPage(1)} disabled={safePage === 1} aria-label={t.firstPage}><SkipBack size={15} /></button>
+              <button type="button" onClick={() => setPage((current) => Math.max(1, current - 1))} disabled={safePage === 1}>{t.previousPage}</button>
+              <button type="button" onClick={() => setPage((current) => Math.min(pageCount, current + 1))} disabled={safePage === pageCount}>{t.nextPage}</button>
+              <button type="button" onClick={() => setPage(pageCount)} disabled={safePage === pageCount} aria-label={t.lastPage}><SkipForward size={15} /></button>
             </div>
           </div>
           <div className="learning-grid dictionary-grid">
@@ -1616,7 +2660,7 @@ function DictionaryPage({ lang, query, entries, manifest, loading, selectedLevel
                 <button key={entry.id} className={activeEntry.id === entry.id ? "learning-card active" : "learning-card"} type="button" onClick={() => setSelected(entry)}>
                   <span>{entry.entry}</span>
                   <strong>{entry.pinyin}</strong>
-                  <p>{entry.hskLevel} · {entry.partOfSpeech || "词条"}</p>
+                  <p>{hskLevelLabel(entry.hskLevel, lang)} · {entry.partOfSpeech || t.wordEntry}</p>
                   <small className={`status-pill ${itemStatus}`}>{statusLabels[itemStatus][lang]}</small>
                 </button>
               );
@@ -1627,18 +2671,19 @@ function DictionaryPage({ lang, query, entries, manifest, loading, selectedLevel
           {summary}
           <div className="character-detail-head">
             <div>
-              <span className="panel-kicker">{activeEntry.hskLevel} · 词语</span>
+              <span className="panel-kicker">{hskLevelLabel(activeEntry.hskLevel, lang)} · {t.vocabulary}</span>
               <h3>{activeEntry.entry}</h3>
-              <p><strong>{activeEntry.pinyin}</strong> · {activeEntry.partOfSpeech || "未标注词性"}</p>
+              <p><strong>{activeEntry.pinyin}</strong> · {activeEntry.partOfSpeech || t.partOfSpeechUnknown}</p>
             </div>
             <span className={`status-pill ${normalizeStatus(selectedStatus)}`}>{statusLabels[normalizeStatus(selectedStatus)][lang]}</span>
           </div>
           <MultiStrokePanel text={activeEntry.cleanEntry} lang={lang} />
           <div className="compact-meta-grid">
             <div><span>HSK</span><strong>{activeEntry.hskLevel}</strong></div>
-            <div><span>序号</span><strong>{activeEntry.order}</strong></div>
-            <div><span>词性</span><strong>{activeEntry.partOfSpeech || "词条"}</strong></div>
+            <div><span>{t.order}</span><strong>{activeEntry.order}</strong></div>
+            <div><span>{t.partOfSpeech}</span><strong>{activeEntry.partOfSpeech || t.wordEntry}</strong></div>
           </div>
+          <EnrichmentPanel lang={lang} enrichment={activeEnrichment} />
           <button className="primary-action" type="button" onClick={() => void playPinyinAudio({ audioKey: activeEntry.pinyin, fallbackText: activeEntry.cleanEntry })}><Volume2 size={17} />{t.playAudio}</button>
           <div className="detail-action-grid detail-status-grid">
             <button type="button" onClick={() => onSetStatus(selectedKey, "mastered")}><CheckCircle2 size={16} />{t.markMastered}</button>
@@ -1683,14 +2728,14 @@ function buildProgressRecommendation({
     return {
       module: "confusingSounds",
       title: {
-        zh: "集中处理易混音",
-        en: "Focus on confusing sounds",
-        vi: "Tập trung xử lý âm dễ nhầm",
+        zh: "进入发音训练",
+        en: "Move into pronunciation practice",
+        vi: "Move into pronunciation practice",
       },
       description: {
-        zh: "你的易错内容比较多，先练 b/p、d/t、g/k、卷舌音和鼻音对比，比继续堆新词更有效。",
-        en: "You have several difficult items. Practice b/p, d/t, g/k, retroflex sounds, and nasal contrasts before adding more vocabulary.",
-        vi: "Bạn có khá nhiều mục dễ sai. Hãy luyện b/p, d/t, g/k, âm uốn lưỡi và âm mũi trước khi học thêm nhiều từ mới.",
+        zh: "你的易错内容比较多，先用相似音对比、声调和音变规则做发音复盘，比继续堆新词更有效。",
+        en: "You have several difficult items. Review pronunciation through similar sound comparison, tones, and sound change rules before adding more vocabulary.",
+        vi: "You have several difficult items. Review pronunciation through similar sound comparison, tones, and sound change rules before adding more vocabulary.",
       },
     };
   }
@@ -1769,6 +2814,7 @@ function ProgressPage({ lang, dictionaryEntries, dictionaryManifest, learningSto
   const allStatuses: LearningStatus[] = [
     ...pinyinStatuses,
     ...confusingSoundGroups.map((item) => learningStatusForKey(learningStore, statusKey("confusing", item.id), item.status)),
+    ...soundChangeRules.map((item) => learningStatusForKey(learningStore, statusKey("sound-change", item.id), item.status)),
     ...dictionaryStatuses,
     ...patternStatuses,
     ...grammarPointStatuses,
@@ -1812,7 +2858,23 @@ function ProgressPage({ lang, dictionaryEntries, dictionaryManifest, learningSto
         key,
         module: "confusingSounds" as Module,
         title: item.title,
-        detail: item.summary,
+        detail: localizedText(item.summary, lang === "zh" ? "zh" : "en"),
+        status: record.status,
+        updatedAt: record.updatedAt,
+        nextReviewAt: record.nextReviewAt,
+        reviewCount: record.reviewCount,
+        mistakeCount: record.mistakeCount,
+      };
+    }),
+    ...soundChangeRules.map((item) => {
+      const key = statusKey("sound-change", item.id);
+      const record = learningRecordForKey(learningStore, key, item.status);
+      const pronunciationLang: PronunciationLang = lang === "zh" ? "zh" : "en";
+      return {
+        key,
+        module: "confusingSounds" as Module,
+        title: localizedText(item.title, pronunciationLang),
+        detail: localizedText(item.summary, pronunciationLang),
         status: record.status,
         updatedAt: record.updatedAt,
         nextReviewAt: record.nextReviewAt,
@@ -1908,7 +2970,6 @@ function ProgressPage({ lang, dictionaryEntries, dictionaryManifest, learningSto
   });
   return (
     <section className="learning-page">
-      <ModuleHeader title={t.progressPage} description={t.progressDesc} progress={t.nextStep} />
       <div className="progress-dashboard">
         <div><span>{t.today}</span><strong>{dueToday}</strong></div>
         <div><span>{t.mastered}</span><strong>{mastered}</strong></div>
@@ -1959,7 +3020,9 @@ function ProgressPage({ lang, dictionaryEntries, dictionaryManifest, learningSto
 
 function PinyinPage() {
   const [module, setModule] = useState<Module>(() => readCurrentModule());
-  const [lang, setLang] = useState<Lang>("zh");
+  const [lang, setLang] = useState<Lang>(() => readCurrentLang());
+  const [theme, setTheme] = useState<Theme>(() => readCurrentTheme());
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [selectedSound, setSelectedSound] = useState<SoundItem>(initials[1]);
   const [selectedSyllable, setSelectedSyllable] = useState<Syllable | null>(null);
   const [hoverCell, setHoverCell] = useState<{ initial: string; final: string } | null>(null);
@@ -1968,6 +3031,7 @@ function PinyinPage() {
   const [learningStore, setLearningStore] = useState<LearningStore>(() => readLearningStore());
   const [dictionaryManifest, setDictionaryManifest] = useState<DictionaryManifest | null>(null);
   const [dictionaryByLevel, setDictionaryByLevel] = useState<Record<string, HskDictionaryEntry[]>>({});
+  const [dictionaryEnrichment, setDictionaryEnrichment] = useState<Record<string, DictionaryEnrichment>>({});
   const [dictionaryLevel, setDictionaryLevel] = useState("一级");
   const [dictionaryLoading, setDictionaryLoading] = useState(false);
 
@@ -2001,6 +3065,15 @@ function PinyinPage() {
   }, [module]);
 
   useEffect(() => {
+    window.localStorage.setItem(languageStorageKey, lang);
+  }, [lang]);
+
+  useEffect(() => {
+    window.localStorage.setItem(themeStorageKey, theme);
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  useEffect(() => {
     if (module !== "syllables") return;
     setSelectedSyllable(null);
     setHoverCell(null);
@@ -2025,6 +3098,17 @@ function PinyinPage() {
       .then((manifest) => setDictionaryManifest(manifest))
       .catch((error) => console.error(error));
   }, [dictionaryManifest, usesDictionaryData]);
+
+  useEffect(() => {
+    if (!usesDictionaryData || Object.keys(dictionaryEnrichment).length) return;
+    fetch("/data/hsk-enrichment/index.json")
+      .then((response) => {
+        if (!response.ok) throw new Error(`Failed to load HSK enrichment: ${response.status}`);
+        return response.json() as Promise<DictionaryEnrichmentPayload>;
+      })
+      .then((payload) => setDictionaryEnrichment(payload.entries || {}))
+      .catch((error) => console.error(error));
+  }, [dictionaryEnrichment, usesDictionaryData]);
 
   useEffect(() => {
     if (!usesDictionaryData || !dictionaryManifest || dictionaryLoading) return;
@@ -2086,82 +3170,42 @@ function selectSound(item: SoundItem) {
     void playPinyinAudio({ audioKey: pair.left, fallbackText: pair.leftWord || pair.left, allowFinalFallback: true });
   }
 
-  const searchPlaceholder = module === "dictionary"
-    ? t.dictionarySearch
-    : module === "characters"
-      ? "搜索 爱、ài、ai、一级、动"
-      : module === "characterWords"
-        ? "搜索 爱、不、人、ai"
-        : t.search;
+  const searchPlaceholder = t.search;
 
   return (
-    <main className="app-shell compact-shell">
-      <header className="topbar compact-topbar">
-        <div className="title-block compact-title">
-          <h1>{t.productName}</h1>
-          <p>{t.subtitle}</p>
+    <main className="app-shell compact-shell" data-theme={theme}>
+      <header className="learning-header">
+        <div className="header-row header-main-row">
+          <BrandBlock lang={lang} />
+          <HeaderSearch value={query} onChange={setQuery} placeholder={searchPlaceholder} />
+          <HeaderActions lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} onOpenAbout={() => setAboutOpen(true)} />
         </div>
-        <div className="header-actions">
-          <nav className="module-groups" aria-label="Main navigation">
-            {moduleGroups.map((group) => (
-              <section
-                key={String(group.labelKey)}
-                className={group.modules.some((item) => item.id === module) ? "module-group active" : "module-group"}
-                tabIndex={0}
-                onClick={() => setModule(group.modules[0].id)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    setModule(group.modules[0].id);
-                  }
-                }}
-              >
-                <strong>{t[group.labelKey]}</strong>
-                <div>
-                  {group.modules.map((item) => (
-                    <button
-                      key={item.id}
-                      className={module === item.id ? "active" : ""}
-                      type="button"
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        setModule(item.id);
-                      }}
-                    >
-                      {moduleIcon(item.id)}
-                      {t[item.labelKey]}
-                    </button>
-                  ))}
-                </div>
-              </section>
-            ))}
-          </nav>
-          <LanguageSwitcher lang={lang} setLang={setLang} />
+        <div className="header-row">
+          <PrimaryNav lang={lang} module={module} onNavigate={setModule} />
+        </div>
+        <div className="header-row header-context-row">
+          <div className={`context-nav-wrap ${module === "syllables" ? "has-filters" : ""}`}>
+            <SecondaryNav lang={lang} module={module} onNavigate={setModule} />
+            {module === "syllables" && <PinyinFilterTabs filter={filter} setFilter={setFilter} lang={lang} />}
+          </div>
+          <ProgressSummary lang={lang} learningStore={learningStore} />
         </div>
       </header>
-
-      <section className="toolbar-strip">
-        <label className="search-box">
-          <Search size={17} />
-          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={searchPlaceholder} />
-        </label>
-        {module === "syllables" ? <PinyinFilterTabs filter={filter} setFilter={setFilter} lang={lang} /> : <div className="path-strip">{moduleGroups.map((group) => <span key={String(group.labelKey)}>{t[group.labelKey]}</span>)}</div>}
-      </section>
+      {aboutOpen && <AboutProjectDialog lang={lang} onClose={() => setAboutOpen(false)} />}
 
       {isPinyinWorkbench ? (
         <section className="workbench-layout">
           <section className="center-panel">
             {module === "pinyin" && (
               <section className="sound-combo-card compact-sounds">
-                <SoundAlphabetPanel title={t.initials} subtitle={t.initialsDesc} rows={initialRows} items={visibleInitials} selectedSound={selectedSound} lang={lang} learningStore={learningStore} onSelect={selectSound} />
-                <SoundAlphabetPanel title={t.finals} subtitle={t.finalsDesc} rows={finalRows} items={visibleFinals} selectedSound={selectedSound} lang={lang} learningStore={learningStore} onSelect={selectSound} />
+                <SoundAlphabetPanel title={t.initials} subtitle={t.initialsDesc} groups={initialTeachingGroups} items={visibleInitials} selectedSound={selectedSound} lang={lang} learningStore={learningStore} onSelect={selectSound} />
+                <SoundAlphabetPanel title={t.finals} subtitle={t.finalsDesc} groups={finalTeachingGroups} items={visibleFinals} selectedSound={selectedSound} lang={lang} learningStore={learningStore} onSelect={selectSound} />
               </section>
             )}
             {module === "syllables" && <SyllableTable lang={lang} query={query} filter={filter} learningStore={learningStore} selectedSyllable={selectedSyllable} hoverCell={hoverCell} setHoverCell={setHoverCell} onSelect={selectSyllable} />}
           </section>
 
           <aside className="detail-rail">
-            <ProgressSummary lang={lang} learningStore={learningStore} />
             {module === "syllables" && !selectedSyllable ? (
               <EmptyPinyinDetail lang={lang} />
             ) : (
@@ -2171,14 +3215,14 @@ function selectSound(item: SoundItem) {
         </section>
       ) : (
         <>
-          {module === "confusingSounds" && <ConfusingSoundPage learningStore={learningStore} onSetStatus={setLearningStatus} onPlayPair={playMinimalPair} />}
-          {module === "characters" && <CharactersPage lang={lang} query={query} entries={dictionaryEntries} manifest={dictionaryManifest} loading={dictionaryLoading} selectedLevel={dictionaryLevel} setSelectedLevel={setDictionaryLevel} learningStore={learningStore} onSetStatus={setLearningStatus} summary={<ProgressSummary lang={lang} learningStore={learningStore} />} />}
-          {module === "characterWords" && <CharacterWordsPage lang={lang} query={query} entries={dictionaryEntries} manifest={dictionaryManifest} loading={dictionaryLoading} selectedLevel={dictionaryLevel} setSelectedLevel={setDictionaryLevel} learningStore={learningStore} onSetStatus={setLearningStatus} summary={<ProgressSummary lang={lang} learningStore={learningStore} />} />}
+          {module === "confusingSounds" && <PronunciationPracticePage lang={lang === "zh" ? "zh" : "en"} learningStore={learningStore} onSetStatus={setLearningStatus} onPlayPair={playMinimalPair} />}
+          {module === "characters" && <CharactersPage lang={lang} query={query} entries={dictionaryEntries} manifest={dictionaryManifest} loading={dictionaryLoading} selectedLevel={dictionaryLevel} setSelectedLevel={setDictionaryLevel} learningStore={learningStore} onSetStatus={setLearningStatus} enrichmentById={dictionaryEnrichment} />}
+          {module === "characterWords" && <CharacterWordsPage lang={lang} query={query} entries={dictionaryEntries} manifest={dictionaryManifest} loading={dictionaryLoading} selectedLevel={dictionaryLevel} setSelectedLevel={setDictionaryLevel} learningStore={learningStore} onSetStatus={setLearningStatus} />}
           {module === "mistakes" && <ReservedModulePage lang={lang} module={module} />}
-          {module === "dictionary" && <DictionaryPage lang={lang} query={query} entries={dictionaryEntries} manifest={dictionaryManifest} loading={dictionaryLoading} selectedLevel={dictionaryLevel} setSelectedLevel={setDictionaryLevel} learningStore={learningStore} onSetStatus={setLearningStatus} summary={<ProgressSummary lang={lang} learningStore={learningStore} />} />}
-          {module === "grammar" && <ExpressionModule initialSection="patterns" query={query} learningStore={learningStore} onSetStatus={setLearningStatus} />}
-          {module === "grammarPoints" && <ExpressionModule initialSection="grammar" query={query} learningStore={learningStore} onSetStatus={setLearningStatus} />}
-          {module === "lessons" && <ExpressionModule initialSection="lessons" query={query} learningStore={learningStore} onSetStatus={setLearningStatus} />}
+          {module === "dictionary" && <DictionaryPage lang={lang} query={query} entries={dictionaryEntries} manifest={dictionaryManifest} loading={dictionaryLoading} selectedLevel={dictionaryLevel} setSelectedLevel={setDictionaryLevel} learningStore={learningStore} onSetStatus={setLearningStatus} enrichmentById={dictionaryEnrichment} />}
+          {module === "grammar" && <ExpressionModule lang={lang} initialSection="patterns" query={query} learningStore={learningStore} onSetStatus={setLearningStatus} />}
+          {module === "grammarPoints" && <ExpressionModule lang={lang} initialSection="grammar" query={query} learningStore={learningStore} onSetStatus={setLearningStatus} />}
+          {module === "lessons" && <ExpressionModule lang={lang} initialSection="lessons" query={query} learningStore={learningStore} onSetStatus={setLearningStatus} />}
           {module === "progress" && <ProgressPage lang={lang} dictionaryEntries={dictionaryEntries} dictionaryManifest={dictionaryManifest} learningStore={learningStore} onNavigate={setModule} />}
         </>
       )}
